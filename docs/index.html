@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>FlowLens｜從工程經驗到 AI 問答</title><meta name="description" content="從 AI 伺服器液冷管路出發，看看企業知識庫如何協助工程師判斷哪些經驗可以沿用。"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<nav><div><a class="logo" href="#top"><svg viewBox="0 0 32 32" width="29" height="29"><g fill="none" stroke="#0969ec" stroke-width="4" stroke-linecap="round"><path d="M3 17h6c7 0 4-10 11-10h8M3 25h7c10 0 8-10 14-10h4"/></g></svg>FlowLens</a><a href="records.html#stats">實驗紀錄</a><a class="btn" href="#lab">試用知識庫</a></div></nav>
+<main id="top">
+<section class="hero">
+<div class="eyebrow">FlowLens　工程知識助理</div>
+<h1>企業數十年的工程經驗，<br><span>AI 能真正理解嗎？</span></h1>
+<p>從 AI 伺服器的液冷管路出發，看看上次的解法，這次還能不能用。</p>
+<figure><img src="pipe.webp" alt="連接兩段金屬接頭的藍色液冷彎管"><i></i></figure>
+<a class="down" href="#problem">往下看案例 <b>⌄</b></a>
+</section>
+<section id="problem"><div class="inside reveal">
+<small>模擬情境 · AI 伺服器液冷散熱</small>
+<h2>「液冷管路壓降過高，<br>該怎麼改善？」</h2>
+<p>假設你正在設計 AI 伺服器的液冷系統。模擬結果顯示，冷卻液流過一段彎管後，壓力下降的幅度比預期大。</p>
+<p>你打開公司的知識庫，找到兩份處理過類似問題的報告。<strong>兩份都寫著「壓降過高」，該先看哪一份？</strong></p>
+</div></section>
+<section class="reports"><div class="inside reveal"><small>文件搜尋的盲點</small>
+<h2>文件找對了，<br>為什麼答案還是不夠用？</h2>
+<p>這兩份模擬紀錄都用了水、8 mm 內徑和 4 個彎管。只看標題，很容易忽略一個差別。</p>
+<div class="pair"><article>案例 C1 · 彎管段分段量測<strong>5 <em>L/min</em></strong>先比對各彎管前後的壓差。</article><article>案例 C4 · 大流量迴路<strong>10 <em>L/min</em></strong>先核實泵浦工作點與實際流量。</article></div>
+<p>兩份文件都跟問題有關，卻還缺一項資訊才能判斷哪一份更接近這次的設計。</p></div></section>
+<section class="expert"><div class="inside reveal"><small>換個角度想</small><h2>資深工程師會先問什麼？</h2>
+<blockquote>「你這次的流量是多少？」</blockquote>
+<p>如果回答是每分鐘 10 公升，就可以先核對 C4。如果還不知道流量，下一步是把資料補齊。即使條件吻合，工程師仍要確認設計差異，才能決定是否採用過去的做法。</p>
+<p>能不能把這樣的追問方式也留在知識庫裡？</p></div></section>
+<section class="explain"><div class="inside reveal"><small>知識之間的關係 · Ontology</small><h2>把工程師會追問的事，<br>整理成電腦能查的條件。</h2>
+<p>Ontology 可以用來描述專業概念及彼此的關係。在這個簡化示範中，我們把「問題需要哪些條件」和「案例具備哪些條件」連起來。</p>
+<div class="links"><div>發生什麼事？<strong>彎管壓降異常</strong></div><div>要確認什麼？<strong>位置、內徑、流量<br>冷卻液、彎管數</strong></div><div>下一步呢？<strong>找相符案例<br>或追問缺少的資料</strong></div></div>
+<p>有了這些條件，就能先查文件，再把找到的證據交給 AI 整理。這個過程叫做檢索增強生成（RAG）。</p>
+
+</div></section>
+<section id="story"><div class="inside reveal"><small>試著改變一項條件</small><h2>流量變了，<br>參考案例也會變。</h2><p>點選 10 L/min，再選「還不知道」，看看系統何時會暫停選案。這裡由程式直接核對條件，下一段可以實際查文件、請 AI 回答。</p>
+<div class="chooser" aria-label="切換流量"><button data-flow="5">5 L/min</button><button data-flow="10">10 L/min</button><button data-flow="">還不知道</button></div>
+<div class="stage"><svg viewBox="0 0 680 150" aria-label="流量與彎管示意圖"><defs><linearGradient id="t" x2="0" y2="1"><stop stop-color="#9edaff"/><stop offset=".45" stop-color="#308efa"/><stop offset="1" stop-color="#1556cf"/></linearGradient><path id="p" d="M0 116H250 Q300 116 320 74 T390 32H680"/></defs><use href="#p" stroke="url(#t)" stroke-width="51" fill="none"/><use id="flow" href="#p" stroke="white" stroke-width="4" stroke-linecap="round" stroke-dasharray="16 24" fill="none"/></svg>
+<div aria-live="polite"><h3 id="case"></h3><p id="why"></p></div></div>
+<a id="carry" href="#lab">帶著這組條件去提問</a>
+</div></section>
+<section id="lab"><div class="inside"><small>FlowLens　／　工程知識庫 KMS</small>
+<h2>現在，換你來問。</h2><p>選一題或自己輸入，立即查詢 7 份筆記和 5 個模擬案例。想看模型怎麼回答，可以在查詢後啟用本機 AI。</p>
+<div class="samples"><button>缺少條件</button><button>比對彎管案例</button><button>換冷卻液</button><button>查基本原理</button></div>
+<form><textarea aria-label="工程問題" rows="3" required maxlength="350"></textarea><div><label><input type="checkbox" id="semantic"> 加入語意檢索（首次約 120 MB）</label><button class="btn">查詢知識庫</button></div></form>
+<div id="msg" role="status"></div>
+<div id="result" hidden><div id="match"></div><div id="docs"></div>
+<div class="ai"><small>選用 · WebLLM</small><h3>用本機 AI 整理回答</h3>
+<p>首次使用需下載數百 MB 的 Qwen2.5 0.5B，建議用電腦版 Chrome 和 Wi-Fi。推論在瀏覽器執行，優先使用 WebGPU，若不支援會改用較慢的 CPU。首次下載與 CPU 推論可能要等數分鐘。模型可能誤讀數字或補入文件沒有的內容，請核對來源。</p>
+<select aria-label="回答方式" id="mode"><option value="2">C　文件＋追問提示＋條件檢查</option><option value="1">B　文件＋追問提示</option><option value="0">A　只依文件回答</option><option value="3">依序比較 A、B、C</option></select>
+<label><input type="checkbox" id="cpu"> 使用 CPU</label> <button id="generate" class="btn">載入模型並回答</button><button id="cancel" hidden>停止 CPU 推論</button><div id="status" role="status"></div><div id="answers"></div><details><summary>查看本次送給模型的內容</summary><pre id="prompt"></pre></details></div>
+</div>
+<div class="footlinks"><a href="records.html#kb">瀏覽完整知識庫</a><a href="records.html#stats">查看 72 筆歷史實驗</a></div>
+<details><summary>這個原型能做到什麼？</summary><p>查詢會即時計算字詞相似度。勾選語意檢索後會嘗試載入多語言向量模型。程式只辨識有限中文句型和單位，請用「內徑 8 mm、流量 5 L/min、使用水、4 個彎管」這類寫法。案例相符只代表示範欄位一致。</p><p>啟用本機 AI 後才會即時生成。實驗紀錄為先前兩個模型的測試回放，與本頁即時結果分開。模型檔案由外部站點提供，問題留在瀏覽器。請勿輸入機密資料。</p></details></div></section>
+<section class="closing"><div class="inside reveal"><small>實驗結果與下一步</small><h2>選對案例後，<br>AI 能說清楚原因嗎？</h2>
+<p>我們用兩個小型模型，各測試 12 道題目，比較一般文件問答、加強提示詞，以及額外提供條件檢查結果三種方法。</p>
+<div class="finding"><strong>5 / 5</strong><p>在有相符案例的 5 題中，程式把符合條件的編號提供給模型後，兩個模型的回答都包含預期編號，且沒有列出其他案例。其中 0.5B 模型的五次回答都只有編號，沒有解釋原因。</p></div>
+<p>這項測試只核對編號。下一步，我會請工程師用未參與設計的新案例，評估回答有沒有漏掉關鍵條件、引用錯誤，或直接套用不合適的做法。</p>
+<a href="records.html#stats">查看實驗數據</a>　<a href="records.html">比較三組回答原文</a>
+</div></section></main>
+<footer>FlowLens · Henry Liu<br>工程知識概念驗證，使用虛構案例，未經工程專家驗證。請勿據此變更設計。</footer>
+<script type="module" src="./app.js"></script></body></html>
