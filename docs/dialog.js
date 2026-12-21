@@ -54,7 +54,7 @@ function ask(q){if(!busy){box.value=q;form.requestSubmit()}}
 const start=[sample(''),sample('10'),sample('5','乙二醇水溶液').replace('可以參考哪個案例？','可沿用清水案例嗎？'),qs[3]];
 all('.starters button').forEach((el,i)=>el.onclick=()=>{memory={};last='';ask(start[i])});
 const trial=Number(new URLSearchParams(location.search).get('case'));
-if([2,3,4,5,6,7,8].includes(trial)){
+if(Number.isInteger(trial)&&trial>=1&&trial<=12){
  const {tests}=await import('./trials.mjs');
  box.value=tests[trial-1][1];
  $('#welcome h2').textContent='重測第 '+trial+' 題 · '+tests[trial-1][0];

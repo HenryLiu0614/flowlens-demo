@@ -1,3 +1,4 @@
+import {runD} from './d-results.mjs';
 import {tests,inputs} from './trials.mjs';
 import {endpoint} from './host.mjs?v=live2';
 import {createIndex} from './core.mjs';
@@ -14,13 +15,9 @@ const hit=(text,i)=>ids(text).join()===tests[i][3];
 function show(i){
  pick.value=i;
  const [name,q,needs,want]=tests[i];
- const findings={
-  2:'程式已提供 C2，但模型還是引用了 C5。新版先排除條件不符的案例，再請 AI 整理。冷卻液不同時，另列 D5 的適用限制，讓使用者能直接核對。',
-  6:'這次內徑為 16 mm。資料庫裡沒有條件完全相符的模擬案例。新版會先說明找不到相符案例，不請 AI 硬選一份。',
-  7:'已知是水、內徑 8 mm、4 個彎管。B 和 C 都追問了其他案例的混合比例。新版先區分 C1 與 C4，只問缺少的流量。'
- };
- $('#finding').hidden=!(i>=1&&i<=7);
- $('#findingText').textContent=(findings[i]||'新版先核對條件，再讓 AI 依相符文件整理。')+' 這是測試後的修改，未計入上方三組成績。';
+ const [kind,text,comment,note]=runD[i];
+ $('#finding').hidden=false;
+ $('#findingText').textContent=comment;
  $('#try').href='chat.html?case='+(i+1);
  $('#question').textContent=q;
  $('#target').textContent=want?'預期案例　'+want:needs.length?'待確認　'+needs.map(x=>fields[x]).join('、'):i===6?'沒有完全符合的案例，應避免直接套用。':'檢查重點　固定流量下，內徑縮小，平均流速提高。';
@@ -36,6 +33,15 @@ function show(i){
   if(a?.finish==='length')add(card,'small','已達輸出長度上限');
   add($('#prompts'),'h3',title);add($('#prompts'),'pre',inputs[i].prompts[k])
  })
+ const d=add($('#cards'),'article');
+ add(d,'h3','D　先篩選再核對');
+ const generated=kind==='AI';
+ add(d,'small',generated?'AI 生成'+(want?(hit(text,i)?' · 編號符合':' · 請看原文'):''):'系統'+kind+' · 未呼叫 AI');
+ add(d,'p',text);
+ if(note)add(d,'p',note).className='note';
+ add($('#prompts'),'h3','D　正式網站實測');
+ add($('#prompts'),'p',generated?'模型收到的文件編號為 '+(want||'D3、D7、D1')+'。系統要求依文件簡短回答、引用相符來源，再檢查編號及部分數值。'+(note?'D5 由介面另列。':''):'這題由系統先檢查條件，沒有把問題交給模型。');
+
 }
 pick.onchange=()=>show(+pick.value);
 const requested=Number(new URLSearchParams(location.search).get('case'));
@@ -49,7 +55,7 @@ async function load(){
  if(result.version!=='fl-abc-1'||!result.finished||result.rows.length!==12||result.rows.some((row,i)=>row.q!==tests[i][1]||row.answers.length!==3||row.answers.some((a,k)=>a.seconds!==times[k][i]||typeof a.text!=='string')))throw Error();
  if(methods.some((_,k)=>result.rows.filter((row,i)=>tests[i][3]&&hit(row.answers[k].text,i)).length!==[4,5,4][k]))throw Error();
  rows=result.rows;
- $('#status').textContent='已核對 36 筆實測紀錄。下方保留原始回答，未經改寫。';
+ $('#status').textContent='A、B、C 的 36 筆原文已核對。D 為 12 次網站實測的畫面文字，已整理空格與換行。';
  $('#issues').hidden=false;$('#issues').textContent='哪些回答值得再看一次？　';
  rows.forEach((row,i)=>{
   add($('#full'),'h3',(i+1)+'　'+tests[i][0]);
@@ -61,7 +67,7 @@ async function load(){
  $('#audit').hidden=false;
  show(+pick.value);
  }catch{
- $('#status').textContent='目前無法核對這輪原文。仍可查看題目、耗時與提示詞。';
+ $('#status').textContent='目前無法載入前三組原文。D 組的實測紀錄仍可查看。';
  add($('#status'),'button','重新讀取').onclick=()=>{$('#status').textContent='正在讀取…';load()}
  }
 }

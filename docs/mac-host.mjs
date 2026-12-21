@@ -8,7 +8,7 @@ import {examples} from './examples.mjs';
 import {screen,grounded,cited} from './scope.mjs';
 const read=file=>readFileSync(new URL('./'+file,import.meta.url));
 const idx=createIndex(JSON.parse(read('knowledge.json')));
-const allowed=new Set(['index.html','chat.html','records.html','guide.js','dialog.js','examples.mjs','core.mjs','scope.mjs','host.mjs','knowledge.json','style.css','tour.css','engineering.css']);
+const allowed=new Set(['study.js','trials.mjs','d-results.mjs','index.html','chat.html','records.html','guide.js','dialog.js','examples.mjs','core.mjs','scope.mjs','host.mjs','knowledge.json','style.css','tour.css','engineering.css']);
 const mime={js:'text/javascript',mjs:'text/javascript',html:'text/html',css:'text/css',json:'application/json'};
 const model='gemma3:4b';
 let busy=false,next=0;

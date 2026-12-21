@@ -1,4 +1,11 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>FlowLens｜實驗與文件庫</title><meta name="description" content="從 AI 伺服器液冷管路出發，看看企業知識庫如何協助工程師判斷哪些經驗可以沿用。"><link rel="stylesheet" href="./style.css?v=b4adebc"><link rel="stylesheet" href="./tour.css"><link rel="stylesheet" href="engineering.css"><style>.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}.compare article{background:#eff5f8;padding:22px;border-top:3px solid #096055;border-radius:5px}.compare small{font-size:1rem}.compare strong{display:block;font-size:2.6rem;line-height:1.5;font-variant-numeric:tabular-nums}.compare span,.compare p,.fine{color:#455f77;font-size:.96rem;font-weight:450}.compare p{margin:10px 0 0}.bar{height:6px;background:#d6e3ec;border-radius:4px}.bar i{display:block;height:100%;background:#12674e;border-radius:4px}.trail .answer{background:#f0f8f6;border-radius:8px}.trail .answer b{background:#14674e}#hostState{margin:4px 0}.pair strong{letter-spacing:normal}.pair em{letter-spacing:normal}#lab .inside{padding-top:50px}@media(max-width:720px){.compare{grid-template-columns:1fr;gap:9px}.compare article{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 16px;gap:4px 18px}.compare strong{font-size:1.7rem}.compare p{margin:0;font-size:.83rem}.compare small{font-size:.9rem}}</style></head>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>FlowLens｜實驗與文件庫</title><meta name="description" content="從 AI 伺服器液冷管路出發，看看企業知識庫如何協助工程師判斷哪些經驗可以沿用。"><link rel="stylesheet" href="./style.css?v=b4adebc"><link rel="stylesheet" href="./tour.css"><link rel="stylesheet" href="engineering.css"><style>.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}.compare article{background:#eff5f8;padding:22px;border-top:3px solid #096055;border-radius:5px}.compare small{font-size:1rem}.compare strong{display:block;font-size:2.6rem;line-height:1.5;font-variant-numeric:tabular-nums}.compare span,.compare p,.fine{color:#455f77;font-size:.96rem;font-weight:450}.compare p{margin:10px 0 0}.bar{height:6px;background:#d6e3ec;border-radius:4px}.bar i{display:block;height:100%;background:#12674e;border-radius:4px}.trail .answer{background:#f0f8f6;border-radius:8px}.trail .answer b{background:#14674e}#hostState{margin:4px 0}.pair strong{letter-spacing:normal}.pair em{letter-spacing:normal}#lab .inside{padding-top:50px}@media(max-width:720px){.compare{grid-template-columns:1fr;gap:9px}.compare article{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 16px;gap:4px 18px}.compare strong{font-size:1.7rem}.compare p{margin:0;font-size:.83rem}.compare small{font-size:.9rem}}</style><style>
+ .compare{gap:12px}.compare article{padding:18px 16px}.compare article:last-child,#cards article:last-child{background:#e9f6f1;border:1px solid #9dccbb;border-top:3px solid #12674e}
+ .compare article:last-child small,#cards article:last-child h3{color:#07543d}.compare p{font-size:.91rem}
+ #cards article{min-width:0}#cards small{display:block;margin-top:4px}.views{display:flex;flex-wrap:wrap;gap:10px 18px;margin:14px 0}.views a{color:#09604c;padding:5px 0;border-bottom:1px solid #a4caba;font-size:.95rem}#review #cards article:last-child p{color:#103b34}#review #cards .note{font-size:.9rem;border-top:1px solid #b6dbcd;padding-top:9px}
+ @media(min-width:941px){.compare{grid-template-columns:repeat(4,minmax(0,1fr))}}
+ @media(min-width:721px) and (max-width:940px){.compare{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(min-width:761px){#review #cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ </style></head>
 <body><nav><div><a class="logo" href="./"><svg viewBox="0 0 32 32" width="29" height="29"><g fill="none" stroke="#126248" stroke-width="4" stroke-linecap="round"><path d="M3 17h6c7 0 4-10 11-10h8M3 25h7c10 0 8-10 14-10h4"/></g></svg>FlowLens</a><a href="./#lab">流量示範</a><a href="#kb">文件庫</a><a class="btn" href="chat.html">知識問答 →</a></div></nav><style>
 #finding{padding:18px 22px;background:#eef6f5;border-left:4px solid #12674e;margin:18px 0}#finding p{margin-bottom:14px}#finding .btn{font-size:.92rem;padding:8px 14px}
 main{max-width:1070px;width:91%;margin:auto;padding:52px 0 80px}h1{font-size:clamp(1.9rem,4vw,3.3rem)}h2{font-size:clamp(1.6rem,3.3vw,2.2rem);margin-top:18px}
@@ -8,21 +15,22 @@ main p{font-size:1.04rem;line-height:1.7;color:#385069;margin:10px 0}section{scr
 #cards article{border:1px solid #d3e0eb;padding:18px;border-radius:8px;overflow-wrap:anywhere}#cards p,#review details p{font-size:.96rem;white-space:pre-line}#cards small{font-size:.9rem}#cards h3{font-size:1.06rem}summary{cursor:pointer}#status{font-size:.95rem;color:#4b6479}#issues{background:#edf5f3;border-left:3px solid #137059;padding:14px 18px}#issues button{background:white;color:#114e7f;padding:6px;margin:4px;border-radius:4px;border:1px solid #d3e1e6}#kbList p{font-size:.99rem}#kbList summary{color:#064c76}#kbList details{padding:11px 0}#review .fine{font-size:.9rem}#review pre{font: .9rem/1.65 system-ui;white-space:pre-wrap}
 @media(max-width:760px){main{padding-top:24px}#cards{grid-template-columns:1fr}#cards article{padding:14px}nav a{font-size:.8rem}}
 </style><main><section id="stats"><small>本機實測　／　MacBook Air M3 · 16 GB　／　未使用千問</small>
-<h1>給 AI 更多線索，能選對案例嗎？</h1>
-<p>同一個模型、12 題、每題三種方法。五題有明確的對應案例，以下統計回答只提到預期案例編號的題數。</p>
-<div class="compare"><article><small>A　只給文件</small><strong>4 <span>/ 5 題</span></strong><div class="bar"><i style="width:80%"></i></div><p>平均 2.86 秒</p></article><article><small>B　加上核對指示</small><strong>5 <span>/ 5 題</span></strong><div class="bar"><i style="width:100%"></i></div><p>平均 3.38 秒</p></article><article><small>C　再加程式比對</small><strong>4 <span>/ 5 題</span></strong><div class="bar"><i style="width:80%"></i></div><p>平均 2.56 秒</p></article></div>
-
-<p>三組的差異集中在第 3 題。換成乙二醇水溶液時，A 組混用兩案，B 組引用 C2 並說明不能直接套用，C 組則提到 C5，沒有回答能否沿用清水案例。</p>
-<p class="fine">只要出現其他案例編號，即使是在解釋為何排除，也會被這項指標扣分。這不是整體準確率。</p>
-<details><summary>這些數字怎麼算？</summary>
-<p>A 組收到檢索出的四段文件。B 組再要求核對條件、缺資料先追問。C 組沿用 B 組指示，並在有比對需求時附上程式檢查結果。基本知識題的 B 與 C 提示相同。</p>
-<p>每題各組各跑一次，輪換順序。時間是每組 12 次本機生成請求的平均，不含檢索與外網傳輸。每組使用相同的既有檢索片段，沒有重新搜尋。這是小規模開發測試，無法判定哪一組普遍較好。</p>
-<p>編號指標只看第 2 至 6 題，未檢查理由是否正確。其餘 7 題包含資訊不足、無相符案例及原理題，供人工核對。實驗記錄原始回答，線上問答另有顯示前檢查。</p></details></section>
-<section id="review"><small>逐題比較　／　12 題 × 3 組</small><h2>同一題，對照三個回答</h2>
+<h1>先核對條件，回答有什麼不同？</h1>
+<p>同一批 12 題，四種方法。第 2 至 6 題各有一個相符案例，以下只計算 AI 回答中「只提到預期案例編號」的題數。</p>
+<div class="compare"><article><small>A　只給文件</small><strong>4 <span>/ 5 題</span></strong><div class="bar"><i style="width:80%"></i></div><p>平均 2.86 秒</p></article><article><small>B　加上核對指示</small><strong>5 <span>/ 5 題</span></strong><div class="bar"><i style="width:100%"></i></div><p>平均 3.38 秒</p></article><article><small>C　再加程式比對</small><strong>4 <span>/ 5 題</span></strong><div class="bar"><i style="width:80%"></i></div><p>平均 2.56 秒</p></article><article><small>D　先篩選再核對</small><strong>5 <span>/ 5 題</span></strong><div class="bar"><i style="width:100%"></i></div><p>網站實測 · 未單計生成時間</p></article></div>
+<p><strong>D 組先篩選文件，再檢查回答。</strong>五題都引用了預期案例，與 B 組持平。第 2、4 題仍有原文未支持的說法。第 11、12 題只追問條件，漏答了原理與因果問題。</p>
+<p class="fine">D 組 12 次網站實測中，6 次由 AI 回答，5 次由程式追問，1 次找不到相符案例。沒有生成後被攔下的回答。</p>
+<details><summary>四組怎麼測？哪些結果可以比較？</summary>
+<p>A 收到四段文件。B 再要求核對條件、缺資料先追問。C 沿用 B 的指示，必要時再提供程式比對結果。三組均使用事先檢索的片段，每題輪換順序各跑一次。基本知識題的 B 與 C 指示相同。</p>
+<p>D 為看過前三組結果後開發的問答流程。使用同一本機模型，從正式網站逐題開新對話。程式先核對必要條件，只保留相符案例與相關筆記，生成後再檢查引用及部分數值。缺資料先追問，無相符案例就提示限制。</p>
+<p>五道案例題一律只看模型文字，不計介面額外顯示的案例標題與文件。未生成或被攔下不算命中。其他七題保留供人工檢視。A、B、C 的耗時為 12 題本機生成請求平均。D 經公開網站，沒有可直接比較的本機計時。</p>
+<p>同一份開發題組各測一次，D 的檢索、指示與輸出長度也有調整。結果無法單獨歸因於 Ontology，也不能推論在新資料上有顯著優勢。</p></details></section>
+<section id="review"><small>逐題比較　／　12 題 × 4 組</small><h2>同一題，對照四種處理方式</h2>
+<div class="views"><a href="?case=3#review">03　換冷卻液</a><a href="?case=8#review">08　缺少流量</a><a href="?case=11#review">11　追問的限制</a></div>
 <div id="issues" hidden></div><p id="status" role="status">正在讀取本機實測紀錄…</p>
-<label for="pick">選擇情境</label><select id="pick"></select><p id="question"></p><p id="target"></p><div id="cards"></div><aside id="finding" hidden><small>從實驗到新版問答</small><p id="findingText"></p><a class="btn" id="try" href="chat.html">用原題測試新版 →</a></aside>
-<details><summary>核對三組實際收到的文件與指示</summary><div id="prompts"></div></details>
-<details id="audit" hidden><summary>展開全部 36 筆原始回答</summary><div id="full"></div></details></section>
+<label for="pick">選擇情境</label><select id="pick"></select><p id="question"></p><p id="target"></p><div id="cards"></div><aside id="finding" hidden><small>D 組結果解讀</small><p id="findingText"></p><a class="btn" id="try" href="chat.html">用原題重測 D 組 →</a></aside>
+<details><summary>查看 A、B、C 組的提示詞與 D 組的處理方式</summary><div id="prompts"></div></details>
+<details id="audit" hidden><summary>展開 A、B、C 的 36 筆原始回答</summary><div id="full"></div></details></section>
 <section id="kb"><small>資料來源　／　12 份自編資料</small><h2>模擬案例與工程筆記</h2><p>5 個案例用來比對條件，7 份筆記補充原理。點標題查看原文。</p><div id="kbList"></div></section>
 </main><footer>FlowLens · Henry Liu　／　個人概念驗證，非勢流官方資料，請勿據此變更工程設計。</footer>
-<script type="module" src="study.js?v=study2"></script></body></html>
+<script type="module" src="study.js?v=groupD1"></script></body></html>
