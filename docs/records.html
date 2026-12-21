@@ -22,13 +22,13 @@ main p{font-size:1.04rem;line-height:1.7;color:#385069;margin:10px 0}section{scr
 <p class="fine">D 組 12 次網站實測中，6 次由 AI 回答，5 次由程式追問，1 次找不到相符案例。沒有生成後被攔下的回答。</p>
 <details><summary>四組怎麼測？哪些結果可以比較？</summary>
 <p>A 收到四段文件。B 再要求核對條件、缺資料先追問。C 沿用 B 的指示，必要時再提供程式比對結果。三組均使用事先檢索的片段，每題輪換順序各跑一次。基本知識題的 B 與 C 指示相同。</p>
-<p>D 為看過前三組結果後開發的問答流程。使用同一本機模型，從正式網站逐題開新對話。程式先核對必要條件，只保留相符案例與相關筆記，生成後再檢查引用及部分數值。缺資料先追問，無相符案例就提示限制。</p>
+<p><a href="round.html">第二輪 · 比較 32 題的第一步判斷 →</a></p><p>本頁保留第一輪原始回答。新版已增加工程問題的說明，重問時結果可能不同。</p><p>D 為看過前三組結果後開發的問答流程。使用同一本機模型，從正式網站逐題開新對話。程式先核對必要條件，只保留相符案例與相關筆記，生成後再檢查引用及部分數值。缺資料先追問，無相符案例就提示限制。</p>
 <p>五道案例題一律只看模型文字，不計介面額外顯示的案例標題與文件。未生成或被攔下不算命中。其他七題保留供人工檢視。A、B、C 的耗時為 12 題本機生成請求平均。D 經公開網站，沒有可直接比較的本機計時。</p>
 <p>同一份開發題組各測一次，D 的檢索、指示與輸出長度也有調整。結果無法單獨歸因於 Ontology，也不能推論在新資料上有顯著優勢。</p></details></section>
 <section id="review"><small>逐題比較　／　12 題 × 4 組</small><h2>同一題，對照四種處理方式</h2>
 <div class="views"><a href="?case=3#review">03　換冷卻液</a><a href="?case=8#review">08　缺少流量</a><a href="?case=11#review">11　追問的限制</a></div>
 <div id="issues" hidden></div><p id="status" role="status">正在讀取本機實測紀錄…</p>
-<label for="pick">選擇情境</label><select id="pick"></select><p id="question"></p><p id="target"></p><div id="cards"></div><aside id="finding" hidden><small>D 組結果解讀</small><p id="findingText"></p><a class="btn" id="try" href="chat.html">用原題重測 D 組 →</a></aside>
+<label for="pick">選擇情境</label><select id="pick"></select><p id="question"></p><p id="target"></p><div id="cards"></div><aside id="finding" hidden><small>D 組結果解讀</small><p id="findingText"></p><a class="btn" id="try" href="chat.html">帶入新版問答 →</a></aside>
 <details><summary>查看 A、B、C 組的提示詞與 D 組的處理方式</summary><div id="prompts"></div></details>
 <details id="audit" hidden><summary>展開 A、B、C 的 36 筆原始回答</summary><div id="full"></div></details></section>
 <section id="kb"><small>資料來源　／　12 份自編資料</small><h2>模擬案例與工程筆記</h2><p>5 個案例用來比對條件，7 份筆記補充原理。點標題查看原文。</p><div id="kbList"></div></section>

@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FlowLens｜32 題判斷比較</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./engineering.css">
+<style>
+body{background:#f3f7fa}main{width:min(1020px,92%);margin:32px auto 60px}
+h1{margin:8px 0 10px;font-size:clamp(1.6rem,4vw,2.65rem);line-height:1.28;letter-spacing:0}
+h2{font-size:1.35rem;margin:0 0 10px;letter-spacing:0}
+p{font-size:1rem;color:inherit;line-height:1.7;margin:.5em 0}
+header,section{padding:clamp(16px,3vw,32px);border-radius:12px;margin:18px 0;background:white;text-align:left}
+header{background:linear-gradient(110deg,#052547,#105386);color:white}header small{color:#99eadc}
+small,label{font-weight:650;font-size:.9rem;letter-spacing:0}
+.overflow{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.95rem}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #dce6ef;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}thead{background:#eef4f8}td:nth-child(2){color:#12674e;font-weight:700}
+#status,.fine,footer{color:#4c6377;font-size:.94rem}
+#target{border-left:3px solid #17765d;padding-left:12px;color:#11624d}
+#question{font-size:1.14rem;font-weight:600}
+select{max-width:100%;border-radius:6px;margin:6px}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+article{background:#f2f7fb;padding:16px;border-radius:8px;overflow-wrap:anywhere}h3{margin:6px 0;font-size:1.1rem}#retry{padding:6px 14px}
+#delta{font-weight:600}footer{padding:0 8px;background:transparent;text-align:left}
+@media(max-width:660px){#cards{grid-template-columns:1fr}main{margin-top:16px}td,th{padding:7px}select{margin:4px 0}nav .btn{font-size:.8rem}}
+</style></head>
+<body><nav><div><a class="logo" href="./">FlowLens</a><a href="records.html">第一輪實驗</a><a class="btn" href="chat.html">知識問答 →</a></div></nav>
+<main><header><small>第二輪實驗　／　32 題 × 4 組</small><h1>資訊不足時，系統會硬選一份案例嗎？</h1>
+<p>同一批問題交給四種流程。8 題有相符案例，另外 24 題應該追問、釐清矛盾、說明沒有相符案例，或直接解釋原理。</p></header>
+<section><h2>四種流程的第一步</h2>
+<p id="status" role="status">正在讀取 Mac 上的實驗紀錄…</p><button id="retry" hidden>重新讀取</button>
+<div class="overflow"><table><thead><tr><th>流程</th><th>符合預期 / 32</th><th>不該選卻選案 / 24</th><th>呼叫 AI</th><th>攔下或格式錯誤</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p id="delta"></p><p class="fine">第一欄越高越好，第二欄越低越好。D 組可以由程式先追問或停止，這些題目也計入總分。</p>
+<details><summary>題目如何設計與計分？</summary><p>8 題條件相符、8 題缺資料、6 題紀錄互相矛盾、6 題無相符案例、4 題詢問原理。題目和預期的第一步在測試前固定。四組使用同一批 7 份筆記與 5 筆模擬案例，輪流先回答。</p>
+<p>A 組提供檢索文件與基本任務。B 組增加逐項核對提示。C 組再提供程式比對結果。D 組在生成前先篩選資料，生成後檢查引用與部分數字。</p><p>每題只評第一個決定是否符合預期。被攔下或格式錯誤不算答對。這些紀錄無法證明排查建議正確，也無法代表真實工程現場的表現。第二輪使用固定的測試程式，與新版自由問答分開。</p></details></section>
+<section><h2>逐題對照</h2><label for="pick">選擇測試題　</label><select id="pick"></select><p id="question"></p><p id="target"></p><div id="cards"></div></section>
+<footer>FlowLens · Henry Liu　／　個人概念驗證，採用自編資料。<a href="records.html#kb">查看文件庫 →</a></footer></main>
+<script type="module" src="./round-view.js"></script></body></html>

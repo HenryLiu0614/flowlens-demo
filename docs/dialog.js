@@ -2,8 +2,9 @@ import {screen,grounded,validCase} from './scope.mjs?v=study1';
 import {createIndex} from './core.mjs';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const kb=await (await fetch('./knowledge.json')).json(),idx=createIndex(kb);
-const sample=(f='5',liquid='水')=>'AI 伺服器液冷系統的彎管壓降過大，內徑 8 mm，使用'+liquid+'，共 4 個彎管，'+(f?'流量 '+f+' L/min，':'')+'可以參考哪個案例？';
-const qs=['AI 伺服器的液冷管路壓降過大，要先確認什麼？',sample(),sample('5','乙二醇水溶液'),'固定流量時，縮小內徑對流速有什麼影響？'];
+import {route,topicSearch,outline,plausible} from './intent.mjs';
+import {examples} from './examples.mjs?v=field1';
+const pump='換了泵浦之後，液冷管路壓降變大了。是彎管造成的嗎？我該先查哪裡？';
 import {endpoint,reachable} from './host.mjs?v=live2';
 let busy=false;
 let memory={},last='';
@@ -19,7 +20,7 @@ function turn(raw){
   if(f.zone==='直管')delete f.count;if(f.zone==='彎管')delete f.length;
   if(/不知道流量|流量不(知道|明)|流量未知/.test(q))delete f.flow;
   memory=f;
-  if(pretty(f))q='管路壓降異常，'+pretty(f)+'。可以參考哪個案例？';
+  if(pretty(f))q='管路壓降異常，'+pretty(f)+'。應該先檢查哪裡？';
  }else memory={};
  return {q,check:idx.check(q)}
 }
@@ -51,19 +52,20 @@ await connect();
 $('#ai').onchange=info;
 $('#new').onclick=()=>{all('.bubble').forEach(e=>e.remove());memory={};last='';box.value='';$('#context').textContent='';$('#welcome').hidden=false;$('.starters').hidden=false;box.rows=2;$('#welcome h2').textContent='想先查哪個問題？';$('#welcome p').textContent='選擇下方情境，或輸入你的工程條件。';box.focus()};
 function ask(q){if(!busy){box.value=q;form.requestSubmit()}}
-const start=[sample(''),sample('10'),sample('5','乙二醇水溶液').replace('可以參考哪個案例？','可沿用清水案例嗎？'),qs[3]];
+const start=[pump,examples[2][0],'把清水換成乙二醇水溶液後，還能沿用之前的壓降數值嗎？','固定流量時，縮小內徑對流速有什麼影響？'];
 all('.starters button').forEach((el,i)=>el.onclick=()=>{memory={};last='';ask(start[i])});
 const trial=Number(new URLSearchParams(location.search).get('case'));
 if(Number.isInteger(trial)&&trial>=1&&trial<=12){
  const {tests}=await import('./trials.mjs');
  box.value=tests[trial-1][1];
- $('#welcome h2').textContent='重測第 '+trial+' 題 · '+tests[trial-1][0];
- $('#welcome p').textContent='原題已帶入下方。按送出鍵，查看這次的判斷與引用。';
+ $('#welcome h2').textContent='第一輪原題 '+trial+' 題 · '+tests[trial-1][0];
+ $('#welcome p').textContent='原題已帶入下方。按送出鍵，查看新版問答的判斷與引用。';
  $('.starters').hidden=true;
  box.rows=4;
 }
 const n=new URLSearchParams(location.search).get('example');
-if(['0','1','2'].includes(n))box.value=sample(['5','10',''][n]);
+if(['0','1','2'].includes(n))box.value=examples[n][0];
+if(n==='pump')box.value=pump;
 box.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}};
 form.onsubmit=async e=>{
  e.preventDefault();const raw=box.value.trim();if(busy||!raw)return;
@@ -77,14 +79,21 @@ form.onsubmit=async e=>{
   make(card,'p',blocked);return
  }
  const before=memory;
- const {q,check}=turn(raw);
+ const baseTurn=turn(raw);
+ const topic=route(raw,baseTurn.check);
+ const q=topic?topicSearch(topic):baseTurn.q,check=topic?idx.check(q):baseTurn.check;
+ if(topic&&topic!=='start')memory={};
+ if(topic==='start'&&baseTurn.check.title.startsWith('請釐清'))memory={};
  if(check.active&&!check.match){
-  if(check.title.startsWith('找不到')){
-   if(check.facts.diam)make(card,'p','目前條件　'+pretty(check.facts),'evidence');
+ 
+  status.textContent='核對條件 · 未呼叫 AI';
+  if(check.title.startsWith('還需要')||check.title.startsWith('找不到')){
+   make(card,'strong',check.facts.zone==='彎管'?'先分段量測，確認各彎管前後的壓差。':'先確認壓差集中在哪一段。');
+   if(!check.facts.zone)make(card,'p','分段量測，區分直管、彎管或其他元件的影響。','evidence');
+   const d=make(card,'details');make(d,'summary','查看排查依據 · D7');make(d,'p',idx.docs.D7[1]);
   }
-  status.textContent='條件檢查 · 尚未呼叫 AI';
-  make(card,'strong',check.info==='請補充流量 L/min。'?'這段管路每分鐘流過幾公升？':check.title);
-  make(card,'p',check.info==='請補充流量 L/min。'&&memory.diam===8&&memory.count===4&&memory.fluid==='水'?'C1 和 C4 都符合目前條件，流量是區分兩者的關鍵。':check.info);
+  make(card,'strong',check.info==='請補充流量 L/min。'?'接下來需要實測流量，每分鐘幾公升？':check.title);
+  make(card,'p',check.info==='請補充流量 L/min。'&&memory.diam===8&&memory.count===4&&memory.fluid==='水'?'兩份紀錄的管徑、彎管數和冷卻液都一樣，但流量不同。請輸入實測值，或選一個示範值。':check.info);
   if(check.info.includes('流量')&&check.title.startsWith('還需要')&&Object.keys(memory).length){
    const base={...memory};for(const f of ['5 L/min','10 L/min'])make(card,'button',f).onclick=()=>{memory={...base};ask(f)}
   }
@@ -100,22 +109,28 @@ form.onsubmit=async e=>{
  }
  $('#context').textContent=pretty(memory)?'沿用條件　'+pretty(memory):'';
  last=raw;
- if(check.match){
-  make(card,'strong',check.match+' · '+idx.docs[check.match][0]);
-  make(card,'p','條件相符　'+pretty(check.facts),'evidence');
-  if(check.facts.fluid==='乙二醇水溶液'){
-   make(card,'strong','不能直接沿用清水案例的壓降數值。');
-   make(card,'p','文件依據 [D5]　'+idx.docs.D5[1],'evidence');
-  }
+ const note=topic&&outline(topic,hits);
+ if(note||check.match)make(card,'small','文件重點');
+ if(note){
+  make(card,'strong',note.lead);
+  make(card,'p',note.reason,'evidence');
+  if(topic==='pump'&&hits.some(h=>h.id==='D1')&&hits.some(h=>h.id==='D7'))make(card,'p','確認兩次量測的起點和終點相同，再分段量測，找出壓差集中在哪裡。');
+ }else if(check.match){
+  make(card,'strong',kb.cases[check.match].at(-1));
+  make(card,'p','這是相同條件下的排查起點，還不能據此認定原因。','evidence');
  }
  const sources=()=>{
-  const d=make(card,'details');make(d,'summary','查看來源　'+hits.map(h=>h.id).join(' · '));
+  const d=make(card,'details');make(d,'summary','查看依據　'+hits.map(h=>h.id).join(' · '));
   for(const {id} of hits)make(d,'p',id+'　'+idx.docs[id].join('\n'));
+  if(topic==='pump'){
+   make(card,'button','試試下一步 · 已定位在彎管段').onclick=()=>{memory={};ask(examples[2][0])};
+  }
+  if(topic==='start'&&baseTurn.check.active)make(card,'p','若要再比對過去紀錄，'+baseTurn.check.info);
  };
  if(!online||!$('#ai').checked){
   status.textContent=!online?'Mac 尚未連線 · 僅顯示文件':'文件查詢 · AI 已關閉';
 
-  make(card,'p','['+hits[0].id+'] '+idx.docs[hits[0].id][1]);sources();return
+  if(!note&&!check.match)make(card,'p',idx.docs[hits[0].id][1]);sources();return
  }
  status.textContent='已找到文件，正在等待 Mac 生成回答…';down();
  try{
@@ -125,13 +140,13 @@ form.onsubmit=async e=>{
    sources();return
   }
   const data=await r.json();
-  if((check.facts.fluid==='乙二醇水溶液'&&/(?:可以|可直接|能直接)沿用清水/.test(data.answer)&&!/(?:不可|不能|無法|不應)/.test(data.answer))||data.model!=='gemma3:4b'||!Array.isArray(data.ids)||data.ids.join(',')!==hits.map(h=>h.id).join(',')||!validCase(data.answer,hits,check)){status.textContent='引用或數值未通過核對，請查看原文。';sources();return}
-  status.textContent='AI 即時回答 · MacBook Air';
-  make(card,'small','AI 依文件整理');make(card,'p',data.answer.replaceAll('**',''));sources();
-  make(card,'small','已核對引用編號，建議仍須對照原文。');
+  if(!plausible(data.answer)||(topic==='fluid'&&/(?:可直接|可以|能直接)沿用/.test(data.answer)&&!/(?:不可|不能|無法|不應)/.test(data.answer))||(check.facts.fluid==='乙二醇水溶液'&&/(?:可以|可直接|能直接)沿用清水/.test(data.answer)&&!/(?:不可|不能|無法|不應)/.test(data.answer))||data.model!=='gemma3:4b'||!Array.isArray(data.ids)||data.ids.join(',')!==hits.map(h=>h.id).join(',')||!validCase(data.answer,hits,check)){status.textContent='引用或數值未通過核對，請查看原文。';sources();return}
+  status.remove();
+  make(card,'small','AI 即時回答 · MacBook Air');make(card,'p',data.answer.replaceAll('**','').replace(/\s*\[[CD]\d+\]/g,'').trim());sources();
+  make(card,'small','模型引用　'+[...new Set(data.answer.toUpperCase().match(/[CD][0-9]+/g)||[])].join(' · ')+'　請核對原文。');
   if(['C1','C4'].includes(check.match)){
    const next=check.match==='C1'?'10 L/min':'5 L/min',buttons=make(card,'div','','follow');
-   make(buttons,'button','改成 '+next+' 再比對').onclick=()=>{memory={...check.facts};ask(next)};
+   make(buttons,'button','改成 '+next+' 要先查哪裡？').onclick=()=>{memory={...check.facts};ask(next)};
    make(buttons,'button','如果流量未知？').onclick=()=>{memory={...check.facts};ask('流量未知')};
   }
  }catch{online=false;$('#ai').checked=false;retry.hidden=false;info();status.textContent='目前無法取得 Mac 回答，請重新連線。';sources()}

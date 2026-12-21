@@ -9,9 +9,9 @@
 <body>
 <nav><div><a class="logo" href="#top"><svg viewBox="0 0 32 32" width="29" height="29"><g fill="none" stroke="#126248" stroke-width="4" stroke-linecap="round"><path d="M3 17h6c7 0 4-10 11-10h8M3 25h7c10 0 8-10 14-10h4"/></g></svg>FlowLens</a><a href="#lab">流量示範</a><a class="rec" href="records.html#stats">實驗紀錄</a><a class="btn" href="chat.html">知識問答 →</a></div></nav><main id="top"><section class="mast"><div class="mastbody"><div>
 <small>FLOWLENS　 /　工程知識助理</small>
-<h1>同樣是壓降過高，<br>上次的解法<br>這次還能用嗎？</h1>
-<p>從 AI 伺服器液冷管路出發，讓知識庫先核對工程條件，再推薦值得參考的案例。</p>
-<a class="btn" href="#problem">看案例導覽　↓</a>　<a href="chat.html">直接提問　→</a></div>
+<h1>換了泵浦，<br>壓降反而變大。<br>先查哪裡？</h1>
+<p>以 AI 伺服器液冷管路為例，看看工程師如何用知識庫找出下一步該量什麼。</p>
+<a class="btn" href="#problem">看排查過程　↓</a>　<a href="chat.html?example=pump">直接問這題　→</a></div>
 <svg viewBox="0 0 550 435" role="img" aria-label="液冷迴路工程示意圖">
 <defs><linearGradient id="heat"><stop stop-color="#30a3ff"/><stop offset=".44" stop-color="#33ffeb"/><stop offset=".75" stop-color="#a2fb74"/><stop offset="1" stop-color="#ffd065"/></linearGradient>
 <pattern id="fin" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0V7" stroke="#64cdff" stroke-width="3"/></pattern>
@@ -28,21 +28,21 @@
 <use class="motion" href="#route" stroke="white" stroke-width="3" stroke-dasharray="12 28"/>
 </g><g fill="#afe8ff" font-size="13" font-family="monospace"><text x="10" y="154">INLET</text><text x="463" y="276">OUTLET</text><text x="50" y="404">LIQUID COOLING　 /　液冷迴路示意</text></g></svg></div></section><section id="problem"><div class="inside reveal">
 <small>模擬情境 · AI 伺服器液冷散熱</small>
-<h2>「液冷管路壓降過高，<br>該怎麼改善？」</h2>
-<p>假設你正在設計 AI 伺服器的液冷系統。模擬結果顯示，冷卻液流過一段彎管後，壓力下降的幅度比預期大。</p>
-<p>你打開公司的知識庫，找到兩份處理過類似問題的報告。<strong>兩份都寫著「壓降過高」，該先看哪一份？</strong></p>
+<h2>「是彎管造成的嗎？」</h2>
+<p>先重新量測流量。換泵浦後，實際流量可能跟著改變。只看整段管路的壓差，還不能判定是彎管造成的。</p>
+<p>確認兩次量測的起點和終點相同，再分段量測。<strong>假設壓差集中在彎管段，接下來要查什麼？</strong></p><a href="records.html#kb">查看工程筆記 D6、D1、D7 ↗</a>
 </div></section>
 <section class="reports"><div class="inside reveal"><small>文件搜尋的盲點</small>
-<h2>文件找對了，<br>為什麼答案還是不夠用？</h2>
+<h2>同樣是彎管，<br>排查順序卻不同。</h2>
 <p>這兩份模擬紀錄都用了水、8 mm 內徑和 4 個彎管。只看標題，很容易忽略一個差別。</p>
 <div class="pair"><article>案例 C1 · 彎管段分段量測<strong>5 <em>L/min</em></strong>先比對各彎管前後的壓差。</article><article>案例 C4 · 大流量迴路<strong>10 <em>L/min</em></strong>先核實泵浦工作點與實際流量。</article></div>
-<p>兩份文件都跟問題有關，卻還缺一項資訊才能判斷哪一份更接近這次的設計。</p></div></section>
+<p>這兩筆都是模擬紀錄。要判斷哪個建議更適合這次的狀況，還得看實測流量。</p></div></section>
 <section class="expert"><div class="inside reveal"><small>工程師的判斷方式 · Ontology</small><h2>「這次的流量是多少？」</h2>
 <p>把資深工程師會追問的條件，跟每份案例連起來，就是這裡用到的 Ontology 概念。流量還不知道，就先問清楚。</p>
 <a class="btn" href="#lab">試著改變流量 ↓</a></div></section>
 <section id="lab"><div class="inside">
-<small>互動示範　／　檢索增強生成 RAG</small><h2>流量變了，該看哪一案？</h2>
-<p>先選流量，看系統如何比對案例。再按「請 AI 整理」，查看它建議先查哪裡。</p>
+<small>互動示範　／　檢索增強生成 RAG</small><h2>流量變了，先查的地方也會變嗎？</h2>
+<p>切換流量，觀察第 4 步的排查建議。按「請 AI 整理」可以看模型如何根據文件回答。</p>
 <div class="chooser" role="group" aria-label="切換流量"><button data-flow="5">5 L/min</button><button data-flow="10">10 L/min</button><button data-flow="">還不知道</button></div>
 <div class="rig"><div class="meter"><span id="speed"></span><span>內徑 8 mm　/　水　/　4 個彎管</span></div>
 <svg viewBox="0 0 780 136" role="img" aria-label="液體由左往右通過四個彎管，流量越大，流線越快">
@@ -60,13 +60,13 @@
 </div>
 <a href="records.html">查看 12 題的實測結果 ↗</a>
 </div></section>
-<aside class="join"><div><small>FLOWLENS　 /　工程知識庫</small><h2>換你來問。</h2><p>帶入剛才的條件，或從一個新問題開始。</p></div><a id="carry" class="btn" href="chat.html">進入知識問答　→</a></aside><section class="closing"><div class="inside reveal"><small>MacBook Air M3　／　16 GB　·　未使用千問</small><h2>同一題，AI 會選對案例嗎？</h2>
+<aside class="join"><div><small>FLOWLENS　 /　工程知識庫</small><h2>換你來問。</h2><p>帶入剛才的條件，或從一個新問題開始。</p></div><a id="carry" class="btn" href="chat.html">進入知識問答　→</a></aside><section class="closing"><div class="inside reveal"><small>MacBook Air M3　／　16 GB　·　未使用千問</small><h2>條件不夠時，系統會先問嗎？</h2>
 <p>把 12 個問題交給四種流程。當中 5 題各有一個相符案例，先看 AI 回答有幾次只提到預期的案例編號。</p>
 <div class="compare"><article><small>A　只給文件</small><strong>4 <span>/ 5 題</span></strong><div class="bar"><i style="width:80%"></i></div><p>平均 2.86 秒</p></article><article><small>B　加上核對指示</small><strong>5 <span>/ 5 題</span></strong><div class="bar"><i style="width:100%"></i></div><p>平均 3.38 秒</p></article><article><small>C　再加程式比對</small><strong>4 <span>/ 5 題</span></strong><div class="bar"><i style="width:80%"></i></div><p>平均 2.56 秒</p></article><article><small>D　先篩選再核對</small><strong>5 <span>/ 5 題</span></strong><div class="bar"><i style="width:100%"></i></div><p>網站實測 · 未單計生成時間</p></article></div>
 <p><strong>B 和 D 都是 5/5，差別出現在資料不夠時。</strong>同樣是清水管路，B 還追問混合比例。D 先比對兩份相近的案例，只問了流量。</p>
-<p class="fine">D 是檢視前三組結果後調整的網站流程。12 題中有 6 題由 AI 回答、5 題先追問、1 題無相符案例。編號符合不代表建議都有根據。前三組時間為各 12 題的本機生成平均。</p>
-<a class="btn" href="records.html?case=8#review">看少了流量的那一題 →</a>　<a href="records.html?case=3#review">比較換冷卻液的回答</a>
+<p class="fine">以下保留第一輪測試當時的流程。D 是檢視前三組結果後調整的版本。12 題中有 6 題由 AI 回答、5 題先追問、1 題無相符案例。編號符合不代表建議都有根據。前三組時間為各 12 題的本機生成平均。</p>
+<a class="btn" href="records.html?case=8#review">看少了流量的那一題 →</a>　<a href="records.html?case=3#review">比較換冷卻液的回答</a><p><a href="round.html">第二輪 · 查看 32 題的判斷與比較 →</a></p>
 </div></section></main>
 <footer>FlowLens · Henry Liu<br>個人作品，非勢流官方產品。工程知識概念驗證，使用虛構案例，未經工程專家驗證。請勿據此變更設計。</footer>
-<script type="module" src="./guide.js?v=study1"></script></body></html>
+<script type="module" src="./guide.js?v=field1"></script></body></html>
 
