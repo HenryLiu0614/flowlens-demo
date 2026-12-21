@@ -40,7 +40,7 @@
 @media(max-width:510px){.story-methods,.knowledge-model .logic{grid-template-columns:1fr}.story-table{font-size:.88rem}.story-table td,.story-table th{padding:9px 7px}.knowledge-model .story-table{min-width:540px}}
 </style></head>
 <body>
-<nav><div><a class="logo" href="#top"><svg viewBox="0 0 32 32" width="29" height="29"><g fill="none" stroke="#126248" stroke-width="4" stroke-linecap="round"><path d="M3 17h6c7 0 4-10 11-10h8M3 25h7c10 0 8-10 14-10h4"/></g></svg>FlowLens</a><a href="#lab">流量示範</a><a class="rec" href="research.html">研究與實驗</a><a class="btn" href="chat.html">知識問答 →</a></div></nav><main id="top"><section class="mast"><div class="mastbody"><div>
+<nav><div><a class="logo" href="#top"><svg viewBox="0 0 32 32" width="29" height="29"><g fill="none" stroke="#126248" stroke-width="4" stroke-linecap="round"><path d="M3 17h6c7 0 4-10 11-10h8M3 25h7c10 0 8-10 14-10h4"/></g></svg>FlowLens</a><a href="#lab">流量示範</a><a href="compare.html">即時比較</a><a class="rec" href="research.html">研究與實驗</a><a class="btn" href="chat.html">知識問答 →</a></div></nav><main id="top"><section class="mast"><div class="mastbody"><div>
 <small>FLOWLENS　 /　工程知識助理</small>
 <h1>換了泵浦，<br>壓降反而變大。<br>先查哪裡？</h1>
 <p>以 AI 伺服器液冷管路為例，看看工程師如何用知識庫找出下一步該量什麼。</p>
@@ -78,11 +78,8 @@
 <tr class="fit"><td>C1</td><td>8 mm</td><td>水</td><td>4</td><td class="key">5 L/min</td><td>待補流量</td></tr><tr class="fit"><td>C4</td><td>8 mm</td><td>水</td><td>4</td><td class="key">10 L/min</td><td>待補流量</td></tr>
 <tr class="exclude"><td>C2</td><td>8 mm</td><td>乙二醇水溶液</td><td>4</td><td>5 L/min</td><td>冷卻液不同</td></tr><tr class="exclude"><td>C5</td><td>12 mm</td><td>水</td><td>2</td><td>5 L/min</td><td>內徑與彎管數不同</td></tr></tbody></table></div>
 <p><b>因此只問流量。</b> 剩下 C1、C4 的已知條件一致，必須先補齊流量才能決定使用哪筆案例。本 PoC 以欄位和規則實作簡化的 Ontology 概念。</p></div>
-<a class="btn" href="#results">看三組實測 ↓</a></div></section>
-<section class="closing" id="results"><div class="inside reveal">
-<small>流程實測　／　MacBook Air M3 · 16 GB · 未使用千問</small><h2>同樣少了流量，<br>三組各問了什麼？</h2><p>程式可以比對出缺什麼，模型收到這項資訊就會問對嗎？第一輪第 8 題用相同的模型和文件，比較三種做法。</p><div class="result-note"><strong>「壓降集中在彎管，內徑 8 mm，使用水，4 個彎管。還缺什麼？」</strong><p>已提供四項條件，正確的下一步是確認流量。</p></div><div class="story-methods"><article><b>A · 基礎 RAG</b><p>找相關文件，交給 AI 回答。</p><strong>實測摘要</strong><p>問混合比例與彎管角度，漏問流量。</p></article><article><b>B · 加上提示詞</b><p>提醒 AI 核對條件，缺資料先問。</p><strong>實測摘要</strong><p>問到流量，也問了清水的混合比例。</p></article><article><b>C · 再加 Ontology 比對</b><p>保留 B 的提示，再告訴 AI 比對結果是「只缺流量」。</p><strong>實測摘要</strong><p>問了流量，又問已提供的內徑。</p></article></div><p class="fine">C 組問到了流量，也多問了內徑。除了多問一句，還有更值得測的風險。條件不夠時，模型會直接推薦一份不適用的報告嗎？</p><a href="records.html?case=8#review">看第 8 題完整紀錄與提示詞 ↗</a><h3 style="margin-top:34px">不該推薦案例時，AI 還會直接選嗎？</h3><p>第二輪讓三種流程處理同一批 32 題。有 24 題應先追問、釐清、說明沒有相符案例或解釋原理。</p>
-<div class="table-wrap"><table class="story-table"><thead><tr><th>流程</th><th>誤推案例（越少越好）<br>共 24 題</th><th>第一步判斷符合預期<br>共 32 題</th></tr></thead><tbody><tr><td>A　基礎 RAG</td><td>21 / 24</td><td>5 / 32</td></tr><tr><td>B　加上提示詞</td><td>8 / 24</td><td>15 / 32</td></tr><tr class="fit"><td>C　Ontology 比對</td><td>0 / 24</td><td>15 / 32</td></tr></tbody></table></div>
-<div class="result-note"><strong>從 B 組到 C 組，這 24 題的誤推從 8 題降到 0 題。</strong><p>看全部 32 題，B、C 都有 15 題的第一步符合預期。沒有誤推，仍可能漏問或多問。這批自編題目只檢查第一步，回答內容要另外核對。</p></div><a class="btn" href="#lab">試著改變流量 ↓</a>　<a href="research.html">查看三輪實驗 →</a></div></section><section id="lab"><div class="inside">
+<a class="btn" href="#lab">試著改變流量 ↓</a></div></section>
+<section id="lab"><div class="inside">
 <small>互動示範　／　檢索增強生成 RAG</small><h2>流量變了，先查的地方也會變嗎？</h2>
 <p>這裡沿用 C 組的條件比對，另加回答防護。第 3 步比對案例，第 4 步缺資料時由程式直接追問。條件足夠時按「請 AI 整理」，可查看模型即時生成的回答。</p>
 <div class="chooser" role="group" aria-label="切換流量"><button data-flow="5">5 L/min</button><button data-flow="10">10 L/min</button><button data-flow="">還不知道</button></div>
@@ -100,8 +97,11 @@
 <button id="runMac" class="btn" hidden>請 AI 整理</button> <button id="resetDemo" hidden>只看比對結果</button><div id="hostState" role="status"></div></div>
 <div><b>5</b><h3>查回原文</h3><p id="verify"></p><details><summary>展開這次用到的文件</summary><div id="sources"></div></details></div>
 </div>
-<a href="chat.html?example=pump">到問答頁試試換泵浦的問題 →</a>
+<a href="compare.html">進入三組即時比較 →</a>
 </div></section>
-<aside class="join"><div><small>FLOWLENS　 /　工程知識庫</small><h2>換你來問。</h2><p>帶入剛才的條件，或從換泵浦的問題開始，看程式追問與 AI 即時回答。</p></div><a id="carry" class="btn" href="chat.html">進入知識問答　→</a></aside></main>
+<aside class="join"><div><small>FLOWLENS　 /　工程知識庫</small><h2>換你來問。</h2><p>同一個問題交給 A、B、C 三組，親自比較模型回答。也可以到一般問答，體驗回答防護。</p></div><a id="carry" class="btn" href="chat.html">一般工程問答　→</a>　<a href="compare.html" class="btn">三組即時比較　→</a></aside><section class="closing" id="results"><div class="inside reveal">
+<small>流程實測　／　MacBook Air M3 · 16 GB · 未使用千問</small><h2>同樣少了流量，<br>三組各問了什麼？</h2><p>程式可以比對出缺什麼，模型收到這項資訊就會問對嗎？第一輪第 8 題用相同的模型和文件，比較三種做法。</p><div class="result-note"><strong>「壓降集中在彎管，內徑 8 mm，使用水，4 個彎管。還缺什麼？」</strong><p>已提供四項條件，正確的下一步是確認流量。</p></div><div class="story-methods"><article><b>A · 基礎 RAG</b><p>找相關文件，交給 AI 回答。</p><strong>實測摘要</strong><p>問混合比例與彎管角度，漏問流量。</p></article><article><b>B · 加上提示詞</b><p>提醒 AI 核對條件，缺資料先問。</p><strong>實測摘要</strong><p>問到流量，也問了清水的混合比例。</p></article><article><b>C · 再加 Ontology 比對</b><p>保留 B 的提示，再告訴 AI 比對結果是「只缺流量」。</p><strong>實測摘要</strong><p>問了流量，又問已提供的內徑。</p></article></div><p class="fine">C 組問到了流量，也多問了內徑。除了多問一句，還有更值得測的風險。條件不夠時，模型會直接推薦一份不適用的報告嗎？</p><a href="records.html?case=8#review">看第 8 題完整紀錄與提示詞 ↗</a><h3 style="margin-top:34px">不該推薦案例時，AI 還會直接選嗎？</h3><p>第二輪讓三種流程處理同一批 32 題。有 24 題應先追問、釐清、說明沒有相符案例或解釋原理。</p>
+<div class="table-wrap"><table class="story-table"><thead><tr><th>流程</th><th>誤推案例（越少越好）<br>共 24 題</th><th>第一步判斷符合預期<br>共 32 題</th></tr></thead><tbody><tr><td>A　基礎 RAG</td><td>21 / 24</td><td>5 / 32</td></tr><tr><td>B　加上提示詞</td><td>8 / 24</td><td>15 / 32</td></tr><tr class="fit"><td>C　Ontology 比對</td><td>0 / 24</td><td>15 / 32</td></tr></tbody></table></div>
+<div class="result-note"><strong>從 B 組到 C 組，這 24 題的誤推從 8 題降到 0 題。</strong><p>看全部 32 題，B、C 都有 15 題的第一步符合預期。沒有誤推，仍可能漏問或多問。這批自編題目只檢查第一步，回答內容要另外核對。</p></div><a class="btn" href="compare.html">現場比較三組回答 →</a>　<a href="research.html">查看三輪實驗 →</a></div></section></main>
 <footer>FlowLens · Henry Liu<br>個人作品，非勢流官方產品。工程知識概念驗證，使用虛構案例，未經工程專家驗證。請勿據此變更設計。</footer>
 <script type="module" src="./guide.js?v=field1"></script></body></html>
