@@ -2,9 +2,9 @@
  .compare{gap:12px}.compare article{padding:18px 16px}.compare article:last-child,#cards article:last-child{background:#e9f6f1;border:1px solid #9dccbb;border-top:3px solid #12674e}
  .compare article:last-child small,#cards article:last-child h3{color:#07543d}.compare p{font-size:.91rem}
  #cards article{min-width:0}#cards small{display:block;margin-top:4px}.views{display:flex;flex-wrap:wrap;gap:10px 18px;margin:14px 0}.views a{color:#09604c;padding:5px 0;border-bottom:1px solid #a4caba;font-size:.95rem}#review #cards article:last-child p{color:#103b34}#review #cards .note{font-size:.9rem;border-top:1px solid #b6dbcd;padding-top:9px}
- @media(min-width:941px){.compare{grid-template-columns:repeat(4,minmax(0,1fr))}}
- @media(min-width:721px) and (max-width:940px){.compare{grid-template-columns:repeat(2,minmax(0,1fr))}}
- @media(min-width:761px){#review #cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(min-width:941px){.compare{grid-template-columns:repeat(3,minmax(0,1fr))}}
+ @media(min-width:721px) and (max-width:940px){.compare{grid-template-columns:repeat(3,minmax(0,1fr))}}
+ @media(min-width:761px){#review #cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
  </style></head>
 <body><nav><div><a class="logo" href="./"><svg viewBox="0 0 32 32" width="29" height="29"><g fill="none" stroke="#126248" stroke-width="4" stroke-linecap="round"><path d="M3 17h6c7 0 4-10 11-10h8M3 25h7c10 0 8-10 14-10h4"/></g></svg>FlowLens</a><a href="./#lab">流量示範</a><a href="research.html">研究總覽</a><a href="#kb">文件庫</a><a class="btn" href="chat.html">知識問答 →</a></div></nav><style>
 #finding{padding:18px 22px;background:#eef6f5;border-left:4px solid #12674e;margin:18px 0}#finding p{margin-bottom:14px}#finding .btn{font-size:.92rem;padding:8px 14px}
@@ -16,21 +16,16 @@ main p{font-size:1.04rem;line-height:1.7;color:#385069;margin:10px 0}section{scr
 @media(max-width:760px){main{padding-top:24px}#cards{grid-template-columns:1fr}#cards article{padding:14px}nav a{font-size:.8rem}}
 </style><main><section id="stats"><small>本機實測　／　MacBook Air M3 · 16 GB　／　未使用千問</small>
 <h1>第一輪：先核對條件，回答有什麼不同？</h1>
-<p>同一批 12 題，四種方法。第 2 至 6 題各有一個相符案例，以下只計算 AI 回答中「只提到預期案例編號」的題數。</p>
-<div class="compare"><article><small>A　只給文件</small><strong>4 <span>/ 5 題</span></strong><div class="bar"><i style="width:80%"></i></div><p>平均 2.86 秒</p></article><article><small>B　加上核對指示</small><strong>5 <span>/ 5 題</span></strong><div class="bar"><i style="width:100%"></i></div><p>平均 3.38 秒</p></article><article><small>C　再加程式比對</small><strong>4 <span>/ 5 題</span></strong><div class="bar"><i style="width:80%"></i></div><p>平均 2.56 秒</p></article><article><small>D　先篩選再核對</small><strong>5 <span>/ 5 題</span></strong><div class="bar"><i style="width:100%"></i></div><p>網站實測 · 未單計生成時間</p></article></div>
-<p><strong>D 組先篩選文件，再檢查回答。</strong>五題都引用了預期案例，與 B 組持平。第 2、4 題仍有原文未支持的說法。第 11、12 題只追問條件，漏答了原理與因果問題。</p>
-<p class="fine">D 組 12 次網站實測中，6 次由 AI 回答，5 次由程式追問，1 次找不到相符案例。沒有生成後被攔下的回答。</p>
-<details><summary>四組怎麼測？哪些結果可以比較？</summary>
+<p>同一批 12 題，三種方法。第 2 至 6 題各有一個相符案例，以下只計算 AI 回答中「只提到預期案例編號」的題數。</p>
+<div class="compare"><article><small>A　只給文件</small><strong>4 <span>/ 5 題</span></strong><div class="bar"><i style="width:80%"></i></div><p>平均 2.86 秒</p></article><article><small>B　加上核對指示</small><strong>5 <span>/ 5 題</span></strong><div class="bar"><i style="width:100%"></i></div><p>平均 3.38 秒</p></article><article><small>C　Ontology 比對</small><strong>4 <span>/ 5 題</span></strong><div class="bar"><i style="width:80%"></i></div><p>平均 2.56 秒</p></article></div><p><strong>選對編號之後，還要看 AI 追問了什麼。</strong> 第 8 題只缺流量。C 組拿到程式比對的結果，追問了流量，也重問了已經提供的內徑。</p><p><a href="round.html">第二輪 · 看 24 題不該推薦案例的情境 →</a></p><details><summary>三組怎麼測？哪些結果可以比較？</summary>
 <p>A 收到四段文件。B 再要求核對條件、缺資料先追問。C 沿用 B 的指示，必要時再提供程式比對結果。三組均使用事先檢索的片段，每題輪換順序各跑一次。基本知識題的 B 與 C 指示相同。</p>
-<p><a href="round.html">第二輪 · 比較 32 題的第一步判斷 →</a></p><p>本頁保留第一輪原始回答。新版已增加工程問題的說明，重問時結果可能不同。</p><p>D 為看過前三組結果後開發的問答流程。使用同一本機模型，從正式網站逐題開新對話。程式先核對必要條件，只保留相符案例與相關筆記，生成後再檢查引用及部分數值。缺資料先追問，無相符案例就提示限制。</p>
-<p>五道案例題一律只看模型文字，不計介面額外顯示的案例標題與文件。未生成或被攔下不算命中。其他七題保留供人工檢視。A、B、C 的耗時為 12 題本機生成請求平均。D 經公開網站，沒有可直接比較的本機計時。</p>
-<p>同一份開發題組各測一次，D 的檢索、指示與輸出長度也有調整。結果無法單獨歸因於 Ontology，也不能推論在新資料上有顯著優勢。</p></details></section>
-<section id="review"><small>逐題比較　／　12 題 × 4 組</small><h2>同一題，對照四種處理方式</h2>
-<div class="views"><a href="?case=3#review">03　換冷卻液</a><a href="?case=8#review">08　缺少流量</a><a href="?case=11#review">11　追問的限制</a></div>
+<p><a href="round.html">第二輪 · 比較 32 題的第一步判斷 →</a></p><p>本頁保留第一輪原始回答。新版已增加工程問題的說明，重問時結果可能不同。</p><p>平均時間以各組全部 12 題的本機生成請求計算。每題各測一次，只能說明這批題目的表現。正式問答頁另有回答防護，重問時可能不同。</p></details></section>
+<section id="review"><small>逐題比較　／　12 題 × 3 組</small><h2>同一題，對照三種處理方式</h2>
+<div class="views"><a href="?case=3#review">03　換冷卻液</a><a href="?case=8#review">08　缺少流量</a><a href="?case=11#review">11　跨文件問題</a></div>
 <div id="issues" hidden></div><p id="status" role="status">正在讀取本機實測紀錄…</p>
-<label for="pick">選擇情境</label><select id="pick"></select><p id="question"></p><p id="target"></p><div id="cards"></div><aside id="finding" hidden><small>D 組結果解讀</small><p id="findingText"></p><a class="btn" id="try" href="chat.html">帶入新版問答 →</a></aside>
-<details><summary>查看 A、B、C 組的提示詞與 D 組的處理方式</summary><div id="prompts"></div></details>
+<label for="pick">選擇情境</label><select id="pick"></select><p id="question"></p><p id="target"></p><div id="cards"></div><aside id="finding" hidden><small>這一題要看什麼？</small><p id="findingText"></p><a class="btn" id="try" href="chat.html">帶入新版問答 →</a></aside>
+<details><summary>查看 A、B、C 組的提示詞</summary><div id="prompts"></div></details>
 <details id="audit" hidden><summary>展開 A、B、C 的 36 筆原始回答</summary><div id="full"></div></details></section>
 <section id="kb"><small>資料來源　／　12 份自編資料</small><h2>模擬案例與工程筆記</h2><p>5 個案例用來比對條件，7 份筆記補充原理。點標題查看原文。</p><div id="kbList"></div></section>
 </main><footer>FlowLens · Henry Liu　／　個人概念驗證，非勢流官方資料，請勿據此變更工程設計。</footer>
-<script type="module" src="study.js?v=groupD1"></script></body></html>
+<script type="module" src="study.js?v=abc3"></script></body></html>

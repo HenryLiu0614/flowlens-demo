@@ -8,7 +8,7 @@ main header,main section{background:white;margin:18px 0;border-radius:12px;paddi
 main header{background:linear-gradient(110deg,#052547,#105386);color:#fff}header small{color:#a8ecdf}
 h1,h2,h3{margin:8px 0 12px;line-height:1.35;letter-spacing:normal}h1{font-size:clamp(1.8rem,4.4vw,3rem)}h2{font-size:clamp(1.3rem,2.6vw,1.9rem)}h3{font-size:1.15rem}
 main p{color:inherit;font-size:1rem;line-height:1.7;margin:.5em 0}main small{font-size:.88rem;font-weight:650;letter-spacing:normal}
-.method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 10px}
+.method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 10px}
 .method-grid article{min-width:0;background:#f0f5f8;border-top:3px solid #9ab1c0;border-radius:7px;padding:16px}
 .method-grid article:last-child{background:#e7f5ef;border-top-color:#127259}
 .method-grid b{display:block;color:#14684f;font-size:1.6rem;line-height:1.3}
@@ -39,30 +39,24 @@ main p{color:inherit;font-size:1rem;line-height:1.7;margin:.5em 0}main small{fon
 .knowledge-model .logic>div{padding:13px;background:#eef5f7;border-radius:6px;min-width:0}
 .knowledge-model .logic b{display:block;font-size:1rem;color:#09634d}
 .knowledge-model .logic p,.knowledge-model p{font-size:.94rem;color:#36556a;line-height:1.65;margin:5px 0 0}
-.story-methods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.story-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
 .story-methods article{min-width:0;padding:17px;background:#f0f5f8;border:1px solid #d5e2e7;border-radius:9px;text-align:left}
 .story-methods article:last-child{background:#e8f5f0;border-color:#abd4c0}.story-methods b{display:block;color:#0f654f;font-size:1.12rem}
 .story-methods p{font-size:.95rem!important;line-height:1.65;color:#27495f!important;margin:7px 0!important}
 .story-methods strong{display:block;font-size:1rem;margin-top:13px;color:#163a53}
 #results .story-table th,#results .story-table td{white-space:normal}#results .story-table td:nth-child(2),#results .story-table td:nth-child(3){font-variant-numeric:tabular-nums;font-weight:650}
-@media(max-width:850px){.story-methods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.story-methods{grid-template-columns:1fr}}
 @media(max-width:510px){.story-methods,.knowledge-model .logic{grid-template-columns:1fr}.story-table{font-size:.88rem}.story-table td,.story-table th{padding:9px 7px}.knowledge-model .story-table{min-width:540px}}
 </style></head>
 <body><nav><div><a class="logo" href="./">FlowLens</a><a href="./#lab">流量示範</a><a class="btn" href="chat.html">知識問答 →</a></div></nav>
 <main><header><small>研究與實驗　／　MacBook Air M3 · 16 GB · 未使用千問</small>
-<h1>讓 AI 不只找到資料，<br>也能判斷資料是否適用。</h1>
-<p>三輪代表不同的驗證階段；A、B、C、D 代表四種處理流程。前兩輪比較流程，第三輪檢查改良後的系統是否能提供有根據的工程解答。</p></header>
-<section><h2>四種流程，差在哪裡？</h2>
-<div class="method-grid">
-<article><b>A</b><h3>基礎 RAG</h3><p>檢索相關文件，再交給 AI 作答。</p></article>
-<article><b>B</b><h3>加上核對提示</h3><p>透過提示詞，要求 AI 核對條件、缺資料先問。</p></article>
-<article><b>C</b><h3>加上 Ontology 概念</h3><p>把知識條件結構化，提供程式比對結果給 AI。</p></article>
-<article><b>D</b><h3>先篩選、再核對</h3><p>先由程式判斷是否需要追問或停止，再視需要生成回答並檢查引用。</p></article>
-</div><p class="footnote">D 是看過第一輪前三組結果後開發的改良流程。各組使用同一本機模型。C、D 都運用 Ontology 概念，D 還加入生成前的程式決策與生成後的回答防護。</p></section>
-<section id="example"><h2>同樣少了流量，四組各問了什麼？</h2><p>第一輪第 8 題「壓降集中在彎管，內徑 8 mm，使用水，4 個彎管。還缺什麼？」</p><div class="story-methods"><article><b>A · 基礎 RAG</b><p>找相關文件，交給 AI 回答。</p><strong>實測摘要</strong><p>問混合比例與彎管角度，漏問流量。</p></article><article><b>B · 加上提示詞</b><p>提醒 AI 核對條件，缺資料先問。</p><strong>實測摘要</strong><p>問到流量，也問了清水的混合比例。</p></article><article><b>C · 加上 Ontology</b><p>提供程式比對結果，告知 AI 只缺流量。</p><strong>實測摘要</strong><p>問了流量，又問已提供的內徑。</p></article><article><b>D · 先篩選再核對</b><p>依 Ontology 比對判斷，缺資料由程式追問；足夠才進行生成與檢查。</p><strong>實測摘要</strong><p>只問這段管路每分鐘流過幾公升。</p></article></div><p>以上為實測摘要。D 先透過程式判斷缺少的條件，這題直接追問流量。</p><a href="records.html?case=8#review">查看實測回答與提示詞 ↗</a></section><section><h2>三輪研究，各自驗證什麼？</h2><div class="steps">
-<article class="step"><div><span class="num">第一輪 · 探索</span><h3>找對案例了嗎？</h3><p>12 個問題 × 4 種流程。先確認不同設計能否找到預期案例，也找出不必要的追問與回答偏差。</p><a href="records.html#stats">第一輪：逐題結果、原始回答與提示詞 →</a></div><div class="summary"><p>5 題有明確相符案例，只計案例編號命中</p><strong>A 4 · B 5 · C 4 · D 5 / 5</strong><p>B、D 持平；C 並未全面優於 B。這不是整體回答正確率。</p></div></article>
-<article class="step"><div><span class="num">第二輪 · 比較</span><h3>資料不足時，會不會亂推薦？</h3><p>32 個情境 × 4 種流程。評估相符、缺少條件、矛盾、無相符案例及原理問題的第一步判斷。</p><a href="round.html">第二輪：完整 128 筆決策比較 →</a></div><div class="summary"><p>不該推薦卻推薦案例（越少越好）</p><strong>A 21 · B 8 · C 0 · D 0 / 24</strong><p>第一步符合判準：A 5、B 15、C 15、D 20 / 32。C、D 在這批題目都未錯推案例。D 仍有 12 題未通過，包含模型回答被攔或格式錯誤等情況。</p></div></article>
-<article class="step"><div><span class="num">第三輪 · 實用性</span><h3>工程師拿到的回答有用嗎？</h3><p>14 道新情境，檢視改良流程的工程回答、來源支持與追問或停止的行為。不再比較四組。</p><a href="audit.html">第三輪：首次紀錄、逐題評閱與即時重測 →</a></div><div class="summary"><p>首次測試</p><strong>4 / 10</strong><p>工程回答完整且有據</p><strong>4 / 4</strong><p>資料不足或不適用時正確追問、停止。仍需改善生成內容。</p></div></article>
+<h1>兩份報告都相關，<br>哪一份適用？</h1>
+<p>一份建議查彎管，另一份建議查泵浦。兩份模擬報告只差流量。這讓我想知道，如何讓知識庫也看懂工程師選用案例的理由？</p></header>
+<section><h2>為什麼研究 Ontology？</h2><p>我把案例類型、必要條件和排查建議連起來。比對直管要看長度，比對彎管要看彎管數。當兩份彎管報告只差流量，程式就能指出，現在最需要補的是每分鐘幾公升。</p><p>接下來，我固定模型和知識庫，測試把這個比對結果交給 AI，能不能減少誤用舊報告的情況。</p></section>
+<section id="example"><h2>同樣少了流量，三組各問了什麼？</h2><p>第一輪第 8 題「壓降集中在彎管，內徑 8 mm，使用水，4 個彎管。還缺什麼？」</p><div class="story-methods"><article><b>A · 基礎 RAG</b><p>找相關文件，交給 AI 回答。</p><strong>實測摘要</strong><p>問混合比例與彎管角度，漏問流量。</p></article><article><b>B · 加上提示詞</b><p>提醒 AI 核對條件，缺資料先問。</p><strong>實測摘要</strong><p>問到流量，也問了清水的混合比例。</p></article><article><b>C · 再加 Ontology 比對</b><p>保留 B 的提示，再告訴 AI 比對結果是「只缺流量」。</p><strong>實測摘要</strong><p>問了流量，又問已提供的內徑。</p></article></div><p>C 組知道缺流量，卻仍重問內徑。換一批題目再看，當 AI 不該推薦案例時，這項比對資訊能不能幫它少犯錯？</p><a href="records.html?case=8#review">查看實測回答與提示詞 ↗</a></section><section><h2>三輪研究，各自驗證什麼？</h2><div class="steps">
+<article class="step"><div><span class="num">第一輪 · 探索</span><h3>找對案例了嗎？</h3><p>12 個問題 × 3 種流程。先確認不同設計能否找到預期案例，也找出不必要的追問與回答偏差。</p><a href="records.html#stats">第一輪：逐題結果、原始回答與提示詞 →</a></div><div class="summary"><p>5 題有明確相符案例，只計案例編號命中</p><strong>A 4/5 · B 5/5 · C 4/5</strong><p>B 組在這五題表現最好。這項指標只看案例編號。</p></div></article>
+<article class="step"><div><span class="num">第二輪 · 比較</span><h3>資料不足時，會不會亂推薦？</h3><p>32 個情境 × 3 種流程。評估相符、缺少條件、矛盾、無相符案例及原理問題的第一步判斷。</p><a href="round.html">第二輪：查看 96 筆判斷 →</a></div><div class="summary"><p>不該推薦卻推薦案例（越少越好）</p><strong>A 21/24 · B 8/24 · C 0/24</strong><p>C 組在 24 題中沒有誤推。全部 32 題的第一步符合預期的題數為 A 組 5 題、B 組 15 題、C 組 15 題。</p></div></article>
+<article class="step"><div><span class="num">第三輪 · 實用性</span><h3>工程師拿到的回答有用嗎？</h3><p>14 道新情境，只測問答頁。這裡沿用 C 組的比對，另加回答防護，缺資料時由程式追問。逐句檢查回答與來源是否相符。</p><a href="audit.html">第三輪：首次紀錄、逐題評閱與即時重測 →</a></div><div class="summary"><p>首次測試</p><strong>4 / 10</strong><p>工程回答完整且有據</p><strong>4 / 4</strong><p>資料不足或不適用時正確追問、停止。仍需改善生成內容。</p></div></article>
 </div></section>
 <section><h2>研究結果如何解讀？</h2><p>這些測試使用同一套自編的液冷工程知識庫，未經工程專家驗證。結果說明改良流程在這批問題中的表現，不代表已證明 Ontology 本身的獨立效果、統計顯著性或真實工程環境的準確率。</p><div class="actions"><a class="btn" href="chat.html">體驗即時 AI 問答 →</a><a href="records.html#kb">查看知識庫原文</a></div></section>
 </main><footer>FlowLens · Henry Liu　／　個人概念驗證，非勢流官方產品。</footer></body></html>
