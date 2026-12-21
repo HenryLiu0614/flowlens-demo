@@ -12,7 +12,7 @@ function turn(raw){
  let q=raw.normalize('NFKC').replace(/壓力(下降|損失|差)|壓損/g,'壓降').replace(/每分鐘\s*([\d.]+)\s*公升/g,'$1 L/min').replace(/彎頭/g,'彎管').replace(/(流量(?:是|為)?)\s*([\d.]+)\s*公升(?!\/)/g,'$1$2 L/min');
  if(/^水[。！]?$/.test(q))q='使用水';
  const first=idx.check(q),prior=Object.keys(memory).length;
- const follow=prior&&(!/原理|定義|什麼是|影響|另一題/.test(q))&&(first.active||Object.keys(first.facts).length||/為什麼|那|改|原因|前面|剛才/.test(q));
+ const follow=prior&&(!/原理|定義|什麼是|影響|另一題/.test(q))&&(first.active||Object.keys(first.facts).length||/為什麼|那|改|原因|前面|剛才|流量未知|流量不明|不知道流量/.test(q));
  if(first.title==='請釐清查詢條件'&&!/^那?改[成為]\s*\d+\s*L\/min[呢?？。]?$/i.test(q))return {q,check:first};
  if(first.active||follow||(/彎管|直管|液冷管路|液冷系統|冷卻管路/.test(q)&&!/原理|定義|什麼是|影響|是什麼/.test(q))){
   const f={...(follow?memory:{}),...first.facts};
@@ -49,10 +49,19 @@ async function connect(){
 retry.onclick=connect;
 await connect();
 $('#ai').onchange=info;
-$('#new').onclick=()=>{all('.bubble').forEach(e=>e.remove());memory={};last='';box.value='';$('#context').textContent='';$('#welcome').hidden=false;box.focus()};
+$('#new').onclick=()=>{all('.bubble').forEach(e=>e.remove());memory={};last='';box.value='';$('#context').textContent='';$('#welcome').hidden=false;$('.starters').hidden=false;box.rows=2;$('#welcome h2').textContent='想先查哪個問題？';$('#welcome p').textContent='選擇下方情境，或輸入你的工程條件。';box.focus()};
 function ask(q){if(!busy){box.value=q;form.requestSubmit()}}
-const start=[sample(''),sample('10'),sample('5','乙二醇水溶液'),qs[3]];
+const start=[sample(''),sample('10'),sample('5','乙二醇水溶液').replace('可以參考哪個案例？','可沿用清水案例嗎？'),qs[3]];
 all('.starters button').forEach((el,i)=>el.onclick=()=>{memory={};last='';ask(start[i])});
+const trial=Number(new URLSearchParams(location.search).get('case'));
+if([2,3,4,5,6,7,8].includes(trial)){
+ const {tests}=await import('./trials.mjs');
+ box.value=tests[trial-1][1];
+ $('#welcome h2').textContent='重測第 '+trial+' 題 · '+tests[trial-1][0];
+ $('#welcome p').textContent='原題已帶入下方。按送出鍵，查看這次的判斷與引用。';
+ $('.starters').hidden=true;
+ box.rows=4;
+}
 const n=new URLSearchParams(location.search).get('example');
 if(['0','1','2'].includes(n))box.value=sample(['5','10',''][n]);
 box.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}};
@@ -70,6 +79,9 @@ form.onsubmit=async e=>{
  const before=memory;
  const {q,check}=turn(raw);
  if(check.active&&!check.match){
+  if(check.title.startsWith('找不到')){
+   if(check.facts.diam)make(card,'p','目前條件　'+pretty(check.facts),'evidence');
+  }
   status.textContent='條件檢查 · 尚未呼叫 AI';
   make(card,'strong',check.info==='請補充流量 L/min。'?'這段管路每分鐘流過幾公升？':check.title);
   make(card,'p',check.info==='請補充流量 L/min。'&&memory.diam===8&&memory.count===4&&memory.fluid==='水'?'C1 和 C4 都符合目前條件，流量是區分兩者的關鍵。':check.info);
@@ -91,6 +103,10 @@ form.onsubmit=async e=>{
  if(check.match){
   make(card,'strong',check.match+' · '+idx.docs[check.match][0]);
   make(card,'p','條件相符　'+pretty(check.facts),'evidence');
+  if(check.facts.fluid==='乙二醇水溶液'){
+   make(card,'strong','不能直接沿用清水案例的壓降數值。');
+   make(card,'p','文件依據 [D5]　'+idx.docs.D5[1],'evidence');
+  }
  }
  const sources=()=>{
   const d=make(card,'details');make(d,'summary','查看來源　'+hits.map(h=>h.id).join(' · '));
@@ -109,9 +125,9 @@ form.onsubmit=async e=>{
    sources();return
   }
   const data=await r.json();
-  if(data.model!=='gemma3:4b'||!Array.isArray(data.ids)||data.ids.join(',')!==hits.map(h=>h.id).join(',')||!validCase(data.answer,hits,check)){status.textContent='引用或數值未通過核對，請查看原文。';sources();return}
+  if((check.facts.fluid==='乙二醇水溶液'&&/(?:可以|可直接|能直接)沿用清水/.test(data.answer)&&!/(?:不可|不能|無法|不應)/.test(data.answer))||data.model!=='gemma3:4b'||!Array.isArray(data.ids)||data.ids.join(',')!==hits.map(h=>h.id).join(',')||!validCase(data.answer,hits,check)){status.textContent='引用或數值未通過核對，請查看原文。';sources();return}
   status.textContent='AI 即時回答 · MacBook Air';
-  make(card,'p',data.answer.replaceAll('**',''));sources();
+  make(card,'small','AI 依文件整理');make(card,'p',data.answer.replaceAll('**',''));sources();
   make(card,'small','已核對引用編號，建議仍須對照原文。');
   if(['C1','C4'].includes(check.match)){
    const next=check.match==='C1'?'10 L/min':'5 L/min',buttons=make(card,'div','','follow');

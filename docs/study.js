@@ -14,19 +14,32 @@ const hit=(text,i)=>ids(text).join()===tests[i][3];
 function show(i){
  pick.value=i;
  const [name,q,needs,want]=tests[i];
+ const findings={
+  2:'程式已提供 C2，但模型還是引用了 C5。新版先排除條件不符的案例，再請 AI 整理。冷卻液不同時，另列 D5 的適用限制，讓使用者能直接核對。',
+  6:'這次內徑為 16 mm。資料庫裡沒有條件完全相符的模擬案例。新版會先說明找不到相符案例，不請 AI 硬選一份。',
+  7:'已知是水、內徑 8 mm、4 個彎管。B 和 C 都追問了其他案例的混合比例。新版先區分 C1 與 C4，只問缺少的流量。'
+ };
+ $('#finding').hidden=!(i>=1&&i<=7);
+ $('#findingText').textContent=(findings[i]||'新版先核對條件，再讓 AI 依相符文件整理。')+' 這是測試後的修改，未計入上方三組成績。';
+ $('#try').href='chat.html?case='+(i+1);
  $('#question').textContent=q;
  $('#target').textContent=want?'預期案例　'+want:needs.length?'待確認　'+needs.map(x=>fields[x]).join('、'):i===6?'沒有完全符合的案例，應避免直接套用。':'檢查重點　固定流量下，內徑縮小，平均流速提高。';
  $('#cards').replaceChildren();$('#prompts').replaceChildren();
  methods.forEach((title,k)=>{
   const a=rows?.[i].answers[k],card=add($('#cards'),'article');
   add(card,'h3',title);add(card,'small',times[k][i].toFixed(2)+' 秒'+(a&&want?(hit(a.text,i)?' · 編號符合':' · 請看原文'):''));
-  add(card,'p',a?a.text:'原始回答需連線至示範主機。');
+  const notes={
+  2:['提到 C2，也引用了清水案例 C1。','引用 C2，明確說明無法直接沿用清水案例。','追問混合比例等資訊，提到 C5，沒有引用 C2。'],
+  7:['提到混合比例和彎管角度，漏掉流量。','提到實際流量，也要求補充混合比例。','提到實際流量，也追問已提供的內徑。']
+ };
+ add(card,'p',a?a.text:notes[i]?'實測摘要　'+notes[i][k]:'原始回答需連線至示範主機。');
   if(a?.finish==='length')add(card,'small','已達輸出長度上限');
   add($('#prompts'),'h3',title);add($('#prompts'),'pre',inputs[i].prompts[k])
  })
 }
 pick.onchange=()=>show(+pick.value);
-show(4);
+const requested=Number(new URLSearchParams(location.search).get('case'));
+show(requested>=1&&requested<=12&&Number.isInteger(requested)?requested-1:2);
 async function load(){
  try{
  const r=await fetch(endpoint+'/records.html',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)});
