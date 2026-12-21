@@ -1,15 +1,25 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>FlowLens｜從工程經驗到 AI 問答</title><meta name="description" content="從 AI 伺服器液冷管路出發，看看企業知識庫如何協助工程師判斷哪些經驗可以沿用。"><link rel="stylesheet" href="./style.css?v=b4adebc"><link rel="stylesheet" href="./tour.css"></head>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>FlowLens｜從工程經驗到 AI 問答</title><meta name="description" content="從 AI 伺服器液冷管路出發，看看企業知識庫如何協助工程師判斷哪些經驗可以沿用。"><link rel="stylesheet" href="./style.css?v=b4adebc"><link rel="stylesheet" href="./tour.css"><link rel="stylesheet" href="engineering.css"></head>
 <body>
-<nav><div><a class="logo" href="#top"><svg viewBox="0 0 32 32" width="29" height="29"><g fill="none" stroke="#0969ec" stroke-width="4" stroke-linecap="round"><path d="M3 17h6c7 0 4-10 11-10h8M3 25h7c10 0 8-10 14-10h4"/></g></svg>FlowLens</a><a href="records.html#stats">實驗紀錄</a><a class="btn" href="#lab">體驗示範</a></div></nav>
-<main id="top">
-<section class="hero">
-<div class="eyebrow">FlowLens　工程知識助理</div>
-<h1>企業數十年的工程經驗，<br><span>AI 能真正理解嗎？</span></h1>
-<p>從 AI 伺服器的液冷管路出發，看看上次的解法，這次還能不能用。</p>
-<figure><img src="pipe.webp" alt="連接兩段金屬接頭的藍色液冷彎管"><i></i></figure>
-<a class="down" href="#problem">往下看案例 <b>⌄</b></a>
-</section>
-<section id="problem"><div class="inside reveal">
+<nav><div><a class="logo" href="#top"><svg viewBox="0 0 32 32" width="29" height="29"><g fill="none" stroke="#126248" stroke-width="4" stroke-linecap="round"><path d="M3 17h6c7 0 4-10 11-10h8M3 25h7c10 0 8-10 14-10h4"/></g></svg>FlowLens</a><a href="#lab">流量示範</a><a class="rec" href="records.html#stats">實驗紀錄</a><a class="btn" href="chat.html">知識問答 →</a></div></nav><main id="top"><section class="mast"><div class="mastbody"><div>
+<small>FLOWLENS　 /　工程知識助理</small>
+<h1>同樣是壓降過高，<br>上次的解法<br>這次還能用嗎？</h1>
+<p>從 AI 伺服器液冷管路出發，讓知識庫先核對工程條件，再推薦值得參考的案例。</p>
+<a class="btn" href="#problem">看案例導覽　↓</a>　<a href="chat.html">直接提問　→</a></div>
+<svg viewBox="0 0 550 435" role="img" aria-label="液冷迴路工程示意圖">
+<defs><linearGradient id="heat"><stop stop-color="#30a3ff"/><stop offset=".44" stop-color="#33ffeb"/><stop offset=".75" stop-color="#a2fb74"/><stop offset="1" stop-color="#ffd065"/></linearGradient>
+<pattern id="fin" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0V7" stroke="#64cdff" stroke-width="3"/></pattern>
+<path id="route" d="M-40 30H330Q369 30 369 69V100Q369 139 330 139H70Q31 139 31 178V206Q31 245 70 245H440"/>
+</defs>
+<g transform="matrix(.94 -.36 .46 .76 40 192)" fill="none">
+<rect x="-16" y="-6" width="435" height="295" rx="20" fill="#03214d" stroke="#276ea7" stroke-width="2"/>
+<rect x="-16" y="-20" width="435" height="295" rx="20" fill="#083564" stroke="#78d2f6" stroke-width="1.5"/>
+<rect x="63" y="4" width="275" height="245" fill="url(#fin)" opacity=".55"/>
+<g stroke="#6cc7f0" stroke-dasharray="3 5"><path d="M-42 -39H450M-42 295H450M-36 -60V306M438 -60V306"/></g>
+<use href="#route" stroke="#021f47" stroke-width="44"/><use href="#route" stroke="#a5deff" stroke-width="38"/>
+<use href="#route" stroke="#064372" stroke-width="36"/><use href="#route" stroke="url(#heat)" stroke-width="26" opacity=".65"/>
+<use href="#route" transform="translate(0 -12)" stroke="url(#heat)" stroke-width="1.5"/><use href="#route" transform="translate(0 -8)" stroke="url(#heat)" stroke-width="1.5"/><use href="#route" transform="translate(0 -4)" stroke="url(#heat)" stroke-width="1.5"/><use href="#route" transform="translate(0 0)" stroke="url(#heat)" stroke-width="1.5"/><use href="#route" transform="translate(0 4)" stroke="url(#heat)" stroke-width="1.5"/><use href="#route" transform="translate(0 8)" stroke="url(#heat)" stroke-width="1.5"/><use href="#route" transform="translate(0 12)" stroke="url(#heat)" stroke-width="1.5"/>
+<use class="motion" href="#route" stroke="white" stroke-width="3" stroke-dasharray="12 28"/>
+</g><g fill="#afe8ff" font-size="13" font-family="monospace"><text x="10" y="154">INLET</text><text x="463" y="276">OUTLET</text><text x="50" y="404">LIQUID COOLING　 /　液冷迴路示意</text></g></svg></div></section><section id="problem"><div class="inside reveal">
 <small>模擬情境 · AI 伺服器液冷散熱</small>
 <h2>「液冷管路壓降過高，<br>該怎麼改善？」</h2>
 <p>假設你正在設計 AI 伺服器的液冷系統。模擬結果顯示，冷卻液流過一段彎管後，壓力下降的幅度比預期大。</p>
@@ -27,7 +37,13 @@
 <small>互動示範　／　檢索增強生成 RAG</small><h2>換個流量，看看答案。</h2>
 <p>先找文件，再讓 AI 依據文件回答。試著切換流量，看看同一段彎管該參考哪份紀錄。</p>
 <div class="chooser" role="group" aria-label="切換流量"><button data-flow="5">5 L/min</button><button data-flow="10">10 L/min</button><button data-flow="">還不知道</button></div>
-<div class="trail" aria-live="polite">
+<div class="rig"><div class="meter"><span id="speed"></span><span>內徑 8 mm　/　水　/　4 個彎管</span></div>
+<svg viewBox="0 0 780 136" role="img" aria-label="液體由左往右通過四個彎管，流量越大，流線越快">
+<defs><path id="bend" d="M0 105H170Q207 105 207 68Q207 31 244 31H536Q573 31 573 68Q573 105 610 105H780"/>
+<linearGradient id="water"><stop stop-color="#0b87ed"/><stop offset=".5" stop-color="#16cecc"/><stop offset="1" stop-color="#0b87ed"/></linearGradient></defs>
+<g fill="none"><use href="#bend" stroke="#91c7e4" stroke-width="54"/><use href="#bend" stroke="#092c4d" stroke-width="51"/><use href="#bend" stroke="url(#water)" stroke-width="42" opacity=".62"/>
+<use href="#bend" transform="translate(0 -14)" stroke="#bdfbff" opacity=".5"/><use class="jet" href="#bend" transform="translate(0 -14)" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="18 22" style="animation-delay:0.34s"/><use href="#bend" transform="translate(0 -7)" stroke="#bdfbff" opacity=".5"/><use class="jet" href="#bend" transform="translate(0 -7)" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="16 24" style="animation-delay:0.17s"/><use href="#bend" transform="translate(0 0)" stroke="#bdfbff" opacity=".5"/><use class="jet" href="#bend" transform="translate(0 0)" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 26" style="animation-delay:0.0s"/><use href="#bend" transform="translate(0 7)" stroke="#bdfbff" opacity=".5"/><use class="jet" href="#bend" transform="translate(0 7)" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 28" style="animation-delay:-0.17s"/><use href="#bend" transform="translate(0 14)" stroke="#bdfbff" opacity=".5"/><use class="jet" href="#bend" transform="translate(0 14)" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 30" style="animation-delay:-0.34s"/>
+</g></svg><div class="meter"><span>流向 →　相對速度示意，非模擬數據</span><button id="pause">暫停動畫</button></div></div><div class="trail" aria-live="polite">
 <div><b>1</b><h3>提出問題</h3><p id="question"></p></div>
 <div><b>2</b><h3>找相關文件</h3><p id="found"></p></div>
 <div><b>3</b><h3>核對條件 <span>Ontology · 程式比對</span></h3><p id="decision"></p></div>
@@ -36,25 +52,13 @@
 <div><b>5</b><h3>查回原文</h3><p id="verify"></p><details><summary>展開這次用到的文件</summary><div id="sources"></div></details></div>
 </div>
 <a href="records.html">比較三種方法的完整回答 ↗</a>
-<details id="advanced"><summary>自己提問 · 在這台裝置上查詢知識庫</summary>
-<p>查詢 7 份筆記與 5 個模擬案例。一般搜尋免下載，進階模型會使用你目前的裝置。</p>
-<div class="samples"><button>缺少條件</button><button>比對彎管案例</button><button>換冷卻液</button><button>查基本原理</button></div>
-<form><textarea aria-label="工程問題" rows="3" required maxlength="350"></textarea><div><label><input type="checkbox" id="semantic"> 加入語意檢索（首次約 120 MB）</label><button class="btn">查詢知識庫</button></div></form>
-<div id="msg" role="status"></div>
-<div id="result" hidden><div id="match"></div><div id="docs"></div>
-<div class="ai"><small>選用 · 在你的瀏覽器執行</small><h3>用本機 AI 整理回答</h3>
-<p>首次使用需下載數百 MB 的 Qwen2.5 0.5B，建議用電腦版 Chrome 和 Wi-Fi。推論在瀏覽器執行，優先使用 WebGPU，若不支援會改用較慢的 CPU。首次下載與 CPU 推論可能要等數分鐘。模型可能誤讀數字或補入文件沒有的內容，請核對來源。</p>
-<select aria-label="回答方式" id="mode"><option value="2">C　文件＋追問提示＋條件檢查</option><option value="1">B　文件＋追問提示</option><option value="0">A　只依文件回答</option><option value="3">依序比較 A、B、C</option></select>
-<label><input type="checkbox" id="cpu"> 使用 CPU</label> <button id="generate" class="btn">載入模型並回答</button><button id="cancel" hidden>停止 CPU 推論</button><div id="status" role="status"></div><div id="answers"></div><details><summary>查看本次送給模型的內容</summary><pre id="prompt"></pre></details></div>
-</div>
-<div class="footlinks"><a href="records.html#kb">瀏覽完整知識庫</a><a href="records.html#stats">查看 72 筆歷史實驗</a></div>
-<details><summary>這個原型能做到什麼？</summary><p>查詢會即時計算字詞相似度。勾選語意檢索後會嘗試載入多語言向量模型。程式只辨識有限中文句型和單位，請用「內徑 8 mm、流量 5 L/min、使用水、4 個彎管」這類寫法。案例相符只代表示範欄位一致。</p><p>啟用本機 AI 後才會即時生成。實驗紀錄為先前兩個模型的測試回放，與本頁即時結果分開。模型檔案由外部站點提供，問題留在瀏覽器。請勿輸入機密資料。</p></details></details></div></section>
-<section class="closing"><div class="inside reveal"><small>實驗結果與下一步</small><h2>選對案例後，<br>AI 能說清楚原因嗎？</h2>
+</div></section>
+<aside class="join"><div><small>FLOWLENS　 /　工程知識庫</small><h2>換你來問。</h2><p>帶入剛才的條件，或從一個新問題開始。</p></div><a id="carry" class="btn" href="chat.html">進入知識問答　→</a></aside><section class="closing"><div class="inside reveal"><small>實驗結果與下一步</small><h2>選對案例後，<br>AI 能說清楚原因嗎？</h2>
 <p>我們用兩個小型模型，各測試 12 道題目，比較一般文件問答、加強提示詞，以及額外提供條件檢查結果三種方法。</p>
 <div class="finding"><strong>5 / 5</strong><p>在有相符案例的 5 題中，程式把符合條件的編號提供給模型後，兩個模型的回答都包含預期編號，且沒有列出其他案例。其中 0.5B 模型的五次回答都只有編號，沒有解釋原因。</p></div>
 <p>這項測試只核對編號。下一步，我會請工程師用未參與設計的新案例，評估回答有沒有漏掉關鍵條件、引用錯誤，或直接套用不合適的做法。</p>
 <a href="records.html#stats">查看實驗數據</a>　<a href="records.html">比較三組回答原文</a>
 </div></section></main>
-<footer>FlowLens · Henry Liu<br>工程知識概念驗證，使用虛構案例，未經工程專家驗證。請勿據此變更設計。</footer>
-<script type="module" src="./tour.js"></script></body></html>
+<footer>FlowLens · Henry Liu<br>個人作品，非勢流官方產品。工程知識概念驗證，使用虛構案例，未經工程專家驗證。請勿據此變更設計。</footer>
+<script type="module" src="./guide.js"></script></body></html>
 
