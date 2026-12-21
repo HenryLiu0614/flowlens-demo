@@ -15,6 +15,10 @@ function show(){
  if(!rows){add(cards,'p','目前僅顯示題目與評分依據。','');return}
  rows[i].forEach((x,k)=>{
   const el=add(cards,'article');add(el,'small',methods[k]);add(el,'h3',x.action+' · '+(x.action===a?'符合預期':'未符合預期'));
+  if(x.action==='攔下'){
+   let action;try{action=JSON.parse(x.raw).action}catch{}
+   if(labels.includes(action))add(el,'p','模型原先選擇　'+action+'（未採用）');
+  }
   add(el,'p',x.reason);add(el,'span',(x.ai?'AI 生成':'程式判斷')+' · '+(x.ms/1000).toFixed(2)+' 秒');
   if(x.ids.length)add(el,'p','提供的文件　'+x.ids.join('、'));
  });
