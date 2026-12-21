@@ -1,4 +1,4 @@
-// Node 20+, Ollama running locally with qwen2.5:3b. From the repository root:
+// Node 20+, Ollama running locally with gemma3:4b. From the repository root:
 // caffeinate -i node docs/mac-host.mjs
 // Open http://127.0.0.1:8787/chat.html on your Mac. Optionally publish only port 8787.
 import {createServer} from 'node:http';
@@ -10,9 +10,9 @@ const read=file=>readFileSync(new URL('./'+file,import.meta.url));
 const idx=createIndex(JSON.parse(read('knowledge.json')));
 const allowed=new Set(['index.html','chat.html','records.html','guide.js','dialog.js','examples.mjs','core.mjs','scope.mjs','host.mjs','knowledge.json','style.css','tour.css','engineering.css']);
 const mime={js:'text/javascript',mjs:'text/javascript',html:'text/html',css:'text/css',json:'application/json'};
-const model='qwen2.5:3b';
+const model='gemma3:4b';
 let busy=false,next=0;
-createServer(async(req,res)=>{
+const server=createServer(async(req,res)=>{
  const path=req.url.split('?')[0],host=req.headers.host||'',origin=req.headers.origin;
  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
  if(origin==='https://henryliu0614.github.io')headers['Access-Control-Allow-Origin']=origin;
@@ -44,11 +44,35 @@ createServer(async(req,res)=>{
  busy=true;next=Date.now()+5000;
  try{
   const docs=hits.map(({id})=>'['+id+'] '+idx.docs[id][1]).join('\n');
-  const prompt='只依以下液冷管路文件回答。以繁體中文說明根據和建議，必須引用方括號中的文件編號。缺流量先追問，不推測數字。\n'+docs+'\n條件比對：'+check.title+'。'+check.info+'\n使用者問題：'+raw;
+  const rule=check.match?'僅引用相符案例 ['+check.match+']，說明理由和原文排查建議，不列出其他案例。':check.active?'只詢問缺少的流量，不選案例，不提出其他條件。':'引用相關筆記編號，例如 [D3]。';
+  const prompt='只依以下液冷管路文件用繁體中文回答，限兩句。'+rule+'\n'+docs+'\n條件比對：'+check.title+'。'+check.info+'\n已整理的問題：'+q+'\n使用者問題：'+raw;
   const r=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,stream:false,prompt,options:{temperature:0,num_predict:160}}),signal:AbortSignal.timeout(48000)});
   if(!r.ok)throw Error();
-  const answer=(await r.json()).response.trim();if(!answer)throw Error();
-  if((!demo||check.match)&&!cited(answer,hits,check))return send(409);
+  const result=await r.json();
+  if(result.model!==model||!result.done||!result.response?.trim())throw Error();
+  const answer=result.response.trim();
+  if(demo&&!check.match ? (!/流量/.test(answer)||/C\d/i.test(answer)) : !cited(answer,hits,check))return send(409);
   send(200,{answer,ids:hits.map(h=>h.id),model});
  }catch{send(503)}finally{busy=false}
-}).listen(8787,'127.0.0.1',()=>console.log('FlowLens http://127.0.0.1:8787/chat.html'))
+});
+server.on('error',e=>{
+ console.error(e.code==='EADDRINUSE'?'8787 已被使用。請先關閉先前的 FlowLens，再重新啟動。':e.message);
+ process.exitCode=1;
+});
+server.listen(8787,'127.0.0.1',async()=>{
+ const origin='http://127.0.0.1:8787';
+ console.log('FlowLens '+origin+'/chat.html');
+ if(!process.argv.includes('--check'))return;
+ console.log('正在檢索測試題並呼叫本機 Gemma 3 4B…');
+ const q=examples[1][0];
+ try{
+  const r=await fetch(origin+'/ask',{method:'POST',headers:{Origin:origin},body:JSON.stringify({q,raw:q}),signal:AbortSignal.timeout(55000)});
+  if(r.status===409)throw Error('模型回覆未通過引用檢查。請稍後在頁面重試。');
+  if(!r.ok)throw Error('請確認 Ollama 已啟動且已下載 gemma3:4b。狀態碼 '+r.status);
+  const data=await r.json();
+  if(data.model!==model||!data.ids.includes('C4')||!/C4/i.test(data.answer))throw Error('模型或引用不符，請檢查。');
+  console.log('自測通過 · '+data.model+' · C4 引用相符。請再核對內容。');
+  console.log(data.answer);
+ }catch(e){console.error('自測未通過。'+e.message)}
+ console.log('請保持這個視窗開啟。停止服務請按 Control + C。');
+});

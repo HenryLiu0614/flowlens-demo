@@ -90,8 +90,8 @@ form.onsubmit=async e=>{
    sources();return
   }
   const data=await r.json();
-  if(!Array.isArray(data.ids)||data.ids.join(',')!==hits.map(h=>h.id).join(',')||!cited(data.answer,hits,check)){status.textContent='來源核對未通過，已隱藏回答。';sources();return}
-  status.textContent='Mac 即時生成 · Qwen2.5 3B';
+  if(data.model!=='gemma3:4b'||!Array.isArray(data.ids)||data.ids.join(',')!==hits.map(h=>h.id).join(',')||!cited(data.answer,hits,check)){status.textContent='來源核對未通過，已隱藏回答。';sources();return}
+  status.textContent='Mac 即時生成 · Gemma 3 4B';
   make(card,'p',data.answer);sources();make(card,'small','已核對文件編號，請再確認原文。');
  }catch{status.textContent='目前無法連線至 Mac，未生成回答。';sources()}
  }catch{make(card,'p','這次查詢未完成，請重新提問。')}

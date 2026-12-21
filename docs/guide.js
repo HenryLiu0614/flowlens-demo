@@ -20,9 +20,9 @@ function draw(i,answer){
  $('#question').textContent=q;
  $('#found').textContent=(answer?'即時搜尋':'當時搜尋')+' 12 筆資料，取出 '+ids.join('、')+'。C1 和 C4 都在其中。';
  $('#decision').textContent=check.match?'流量符合 '+check.match+'，先核對這份案例。另一份的流量不同。':'還缺流量。先追問每分鐘幾公升，暫時不選案例。';
- $('#origin').textContent=answer?'Mac 即時生成 · Qwen2.5 3B':'歷史回放 · 1.5B 模型 · 原文節錄';
+ $('#origin').textContent=answer?'Mac 即時生成 · Gemma 3 4B':'歷史回放 · Qwen2.5 1.5B · 原文節錄';
  $('#reply').textContent=answer||oldText.split('\n\n')[0]+(i===2?'\n'+oldText.split('\n\n')[1]:'');
- $('#verify').textContent=check.match?check.match+' 原文建議先'+kb.cases[check.match].at(-1).replace(/^先/,'')+'這只能作為排查起點。':'C1 是 5 L/min，C4 是 10 L/min。這組規則只缺流量，模型額外提出的條件仍要核實。';
+ $('#verify').textContent=check.match?check.match+' 原文建議先'+kb.cases[check.match].at(-1).replace(/^先/,'')+'這只能作為排查起點。':'C1 是 5 L/min，C4 是 10 L/min。還缺流量，暫時無法判斷哪個案例相符。';
  $('#sources').replaceChildren(...ids.map(id=>{const p=document.createElement('p');p.textContent=id+' · '+idx.docs[id].join('\n');return p}));
  $('#resetDemo').hidden=!answer;
 }
@@ -53,7 +53,8 @@ run.onclick=async()=>{
   const res=await fetch(endpoint+'/demo/'+chosen,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
   if(pending!==ctrl)return; if(res.status===429){state.textContent='主機忙碌中，請稍後再試。';return}
   if(!res.ok)throw Error();
-  const {answer}=await res.json();
+  const {answer,model}=await res.json();
+  if(model!=='gemma3:4b')throw Error();
   if(!answer?.trim())throw Error();
   if(pending===ctrl){draw(chosen,answer.slice(0,1000));state.textContent='回答由遠端主機產生，請核對原文。'}
  }catch{if(pending===ctrl){draw(chosen);state.textContent='目前無法取得 Mac 回答，已顯示歷史回放。請稍後重試。'}}
