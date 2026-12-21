@@ -31,7 +31,7 @@ function info(){
  $('#send').textContent=$('#ai').checked?'問 AI ↑':'查文件 ↑';
  $('#hint').textContent=(!endpoint?'Mac 主機尚未連線，目前只能查文件。':$('#ai').checked?'問題與條件會送到示範主機，免下載模型。':'只搜尋文件，不生成回答。')+'請勿輸入機密。';
 }
-if(!endpoint){$('#ai').checked=false;$('#ai').disabled=true}
+$('#ai').checked=Boolean(endpoint);$('#ai').disabled=!endpoint;
 info();
 $('#ai').onchange=info;
 $('#new').onclick=()=>{all('.bubble').forEach(e=>e.remove());memory={};last='';box.value='';$('#context').textContent='';$('#welcome').hidden=false;box.focus()};
@@ -43,7 +43,7 @@ if(['0','1','2'].includes(n))box.value=sample(['5','10',''][n]);
 box.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}};
 form.onsubmit=async e=>{
  e.preventDefault();const raw=box.value.trim();if(busy||!raw)return;
- box.value='';$('#welcome').hidden=true;$('.opts details').open=false;
+ box.value='';$('#welcome').hidden=true;
  make(thread,'div',raw,'bubble me');const card=make(thread,'article','','bubble bot'),status=make(card,'small','正在查詢…');
  lock(true);down();
  try{
