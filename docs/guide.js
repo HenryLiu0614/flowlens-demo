@@ -10,8 +10,8 @@ const sample=(f='5',liquid='水')=>'AI 伺服器液冷系統的彎管壓降過�
 const qs=['AI 伺服器的液冷管路壓降過大，要先確認什麼？',sample(),sample('5','乙二醇水溶液'),'固定流量時，縮小內徑對流速有什麼影響？'];
 let chosen,engine,embed,cache,current,busy=false;
 import {examples} from './examples.mjs';
-import {endpoint} from './host.mjs';
-const connected=Boolean(endpoint),host=connected?new URL(endpoint).host:'';
+import {endpoint,reachable} from './host.mjs?v=live2';
+let connected=false,checking=true;
 const run=$('#runMac'),state=$('#hostState');
 let pending;
 function draw(i,answer){
@@ -30,7 +30,7 @@ function flow(i){
  pending?.abort();pending=null;chosen=i;animate();
  all('[data-flow]').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)));
  draw(i);run.hidden=!connected;run.disabled=false;
- state.textContent=connected?'點擊才會連線至 '+host+'，只傳送選項編號。':'Mac 主機尚未連線，這裡顯示歷史回放。';
+ state.textContent=checking?'正在確認 Mac 連線…':connected?'按下按鈕，讓 Gemma 3 4B 依照這組條件即時回答。':'無法連線到 Mac，目前顯示歷史回放。重新整理可再試一次。';
 }
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function animate(){
@@ -45,6 +45,7 @@ function animate(){
 $('#pause').onclick=()=>{paused=!paused;animate()};
 flow(1);all('[data-flow]').forEach((el,i)=>el.onclick=()=>flow(i));
 $('#resetDemo').onclick=()=>flow(chosen);
+reachable().then(ok=>{connected=ok;checking=false;flow(chosen)});
 run.onclick=async()=>{
  if(!connected||pending)return;
  const ctrl=pending=new AbortController(),timer=setTimeout(()=>ctrl.abort(),55000);

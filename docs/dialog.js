@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const kb=await (await fetch('./knowledge.json')).json(),idx=createIndex(kb);
 const sample=(f='5',liquid='水')=>'AI 伺服器液冷系統的彎管壓降過大，內徑 8 mm，使用'+liquid+'，共 4 個彎管，'+(f?'流量 '+f+' L/min，':'')+'可以參考哪個案例？';
 const qs=['AI 伺服器的液冷管路壓降過大，要先確認什麼？',sample(),sample('5','乙二醇水溶液'),'固定流量時，縮小內徑對流速有什麼影響？'];
-import {endpoint} from './host.mjs';
+import {endpoint,reachable} from './host.mjs?v=live2';
 let busy=false;
 let memory={},last='';
 const pretty=f=>[f.zone,f.diam&&'內徑 '+f.diam+' mm',f.flow&&'流量 '+f.flow+' L/min',f.fluid&&'使用'+f.fluid,f.count&&f.count+' 個彎管',f.length&&'長度 '+f.length+' m'].filter(Boolean).join('，');
@@ -26,13 +26,28 @@ function turn(raw){
 const thread=$('#thread'),box=$('textarea'),form=$('form');
 const make=(parent,tag,txt='',cls='')=>{let e=document.createElement(tag);e.textContent=txt;e.className=cls;parent.append(e);return e};
 const down=()=>thread.scrollTop=thread.scrollHeight;
-function lock(v){busy=v;all('button:not(#cancel),textarea,input,select').forEach(el=>el.disabled=v||(el.id==="ai"&&!endpoint))}
+function lock(v){busy=v;all('button:not(#cancel),textarea,input,select').forEach(el=>el.disabled=v||(el.id==="ai"&&!online))}
 function info(){
  $('#send').textContent=$('#ai').checked?'問 AI ↑':'查文件 ↑';
- $('#hint').textContent=(!endpoint?'Mac 主機尚未連線，目前只能查文件。':$('#ai').checked?'問題與條件會送到示範主機，免下載模型。':'只搜尋文件，不生成回答。')+'請勿輸入機密。';
+ $('#hint').textContent=(!online?'Mac 主機尚未連線，目前只能查文件。':$('#ai').checked?'問題與條件會送到 Henry 的 Mac，由 Gemma 3 4B 回答。':'只搜尋文件，不生成回答。')+'請勿輸入機密。';
 }
-$('#ai').checked=Boolean(endpoint);$('#ai').disabled=!endpoint;
-info();
+let online=false;
+const retry=make($('.opts'),'button','重新連線');
+retry.type='button';
+async function connect(){
+ retry.hidden=true;
+ lock(true);
+ $('#ai').checked=false;
+ $('#send').textContent='連線中…';
+ $('#hint').textContent='正在確認 Mac 主機連線，尚未傳送問題。';
+ online=await reachable();
+ $('#ai').checked=online;
+ retry.hidden=online;
+ lock(false);
+ info();
+}
+retry.onclick=connect;
+await connect();
 $('#ai').onchange=info;
 $('#new').onclick=()=>{all('.bubble').forEach(e=>e.remove());memory={};last='';box.value='';$('#context').textContent='';$('#welcome').hidden=false;box.focus()};
 function ask(q){if(!busy){box.value=q;form.requestSubmit()}}
@@ -77,8 +92,8 @@ form.onsubmit=async e=>{
   const d=make(card,'details');make(d,'summary','查看來源　'+hits.map(h=>h.id).join(' · '));
   for(const {id} of hits)make(d,'p',id+'　'+idx.docs[id].join('\n'));
  };
- if(!endpoint||!$('#ai').checked){
-  status.textContent=!endpoint?'Mac 尚未連線 · 僅顯示文件':'文件查詢 · AI 已關閉';
+ if(!online||!$('#ai').checked){
+  status.textContent=!online?'Mac 尚未連線 · 僅顯示文件':'文件查詢 · AI 已關閉';
   if(check.match)make(card,'strong','條件相符　'+check.match+' · '+idx.docs[check.match][0]);
   make(card,'p','['+hits[0].id+'] '+idx.docs[hits[0].id][1]);sources();return
  }
@@ -93,7 +108,7 @@ form.onsubmit=async e=>{
   if(data.model!=='gemma3:4b'||!Array.isArray(data.ids)||data.ids.join(',')!==hits.map(h=>h.id).join(',')||!cited(data.answer,hits,check)){status.textContent='來源核對未通過，已隱藏回答。';sources();return}
   status.textContent='Mac 即時生成 · Gemma 3 4B';
   make(card,'p',data.answer);sources();make(card,'small','已核對文件編號，請再確認原文。');
- }catch{status.textContent='目前無法連線至 Mac，未生成回答。';sources()}
+ }catch{online=false;$('#ai').checked=false;retry.hidden=false;info();status.textContent='目前無法取得 Mac 回答，請重新連線。';sources()}
  }catch{make(card,'p','這次查詢未完成，請重新提問。')}
  finally{lock(false);down();box.focus({preventScroll:true})}
 };
