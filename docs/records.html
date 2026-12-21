@@ -6,7 +6,7 @@
  @media(min-width:721px) and (max-width:940px){.compare{grid-template-columns:repeat(2,minmax(0,1fr))}}
  @media(min-width:761px){#review #cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
  </style></head>
-<body><nav><div><a class="logo" href="./"><svg viewBox="0 0 32 32" width="29" height="29"><g fill="none" stroke="#126248" stroke-width="4" stroke-linecap="round"><path d="M3 17h6c7 0 4-10 11-10h8M3 25h7c10 0 8-10 14-10h4"/></g></svg>FlowLens</a><a href="./#lab">流量示範</a><a href="#kb">文件庫</a><a class="btn" href="chat.html">知識問答 →</a></div></nav><style>
+<body><nav><div><a class="logo" href="./"><svg viewBox="0 0 32 32" width="29" height="29"><g fill="none" stroke="#126248" stroke-width="4" stroke-linecap="round"><path d="M3 17h6c7 0 4-10 11-10h8M3 25h7c10 0 8-10 14-10h4"/></g></svg>FlowLens</a><a href="./#lab">流量示範</a><a href="research.html">研究總覽</a><a href="#kb">文件庫</a><a class="btn" href="chat.html">知識問答 →</a></div></nav><style>
 #finding{padding:18px 22px;background:#eef6f5;border-left:4px solid #12674e;margin:18px 0}#finding p{margin-bottom:14px}#finding .btn{font-size:.92rem;padding:8px 14px}
 main{max-width:1070px;width:91%;margin:auto;padding:52px 0 80px}h1{font-size:clamp(1.9rem,4vw,3.3rem)}h2{font-size:clamp(1.6rem,3.3vw,2.2rem);margin-top:18px}
 main p{font-size:1.04rem;line-height:1.7;color:#385069;margin:10px 0}section{scroll-margin-top:22px}
@@ -15,7 +15,7 @@ main p{font-size:1.04rem;line-height:1.7;color:#385069;margin:10px 0}section{scr
 #cards article{border:1px solid #d3e0eb;padding:18px;border-radius:8px;overflow-wrap:anywhere}#cards p,#review details p{font-size:.96rem;white-space:pre-line}#cards small{font-size:.9rem}#cards h3{font-size:1.06rem}summary{cursor:pointer}#status{font-size:.95rem;color:#4b6479}#issues{background:#edf5f3;border-left:3px solid #137059;padding:14px 18px}#issues button{background:white;color:#114e7f;padding:6px;margin:4px;border-radius:4px;border:1px solid #d3e1e6}#kbList p{font-size:.99rem}#kbList summary{color:#064c76}#kbList details{padding:11px 0}#review .fine{font-size:.9rem}#review pre{font: .9rem/1.65 system-ui;white-space:pre-wrap}
 @media(max-width:760px){main{padding-top:24px}#cards{grid-template-columns:1fr}#cards article{padding:14px}nav a{font-size:.8rem}}
 </style><main><section id="stats"><small>本機實測　／　MacBook Air M3 · 16 GB　／　未使用千問</small>
-<h1>先核對條件，回答有什麼不同？</h1>
+<h1>第一輪：先核對條件，回答有什麼不同？</h1>
 <p>同一批 12 題，四種方法。第 2 至 6 題各有一個相符案例，以下只計算 AI 回答中「只提到預期案例編號」的題數。</p>
 <div class="compare"><article><small>A　只給文件</small><strong>4 <span>/ 5 題</span></strong><div class="bar"><i style="width:80%"></i></div><p>平均 2.86 秒</p></article><article><small>B　加上核對指示</small><strong>5 <span>/ 5 題</span></strong><div class="bar"><i style="width:100%"></i></div><p>平均 3.38 秒</p></article><article><small>C　再加程式比對</small><strong>4 <span>/ 5 題</span></strong><div class="bar"><i style="width:80%"></i></div><p>平均 2.56 秒</p></article><article><small>D　先篩選再核對</small><strong>5 <span>/ 5 題</span></strong><div class="bar"><i style="width:100%"></i></div><p>網站實測 · 未單計生成時間</p></article></div>
 <p><strong>D 組先篩選文件，再檢查回答。</strong>五題都引用了預期案例，與 B 組持平。第 2、4 題仍有原文未支持的說法。第 11、12 題只追問條件，漏答了原理與因果問題。</p>

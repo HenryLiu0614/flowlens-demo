@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>FlowLens｜研究與實驗</title>
+<link rel="stylesheet" href="./style.css?v=b4adebc"><link rel="stylesheet" href="./engineering.css">
+<style>
+body{background:#f2f6f9;color:#103653}main{width:min(1050px,92%);margin:32px auto 70px}
+main header,main section{background:white;margin:18px 0;border-radius:12px;padding:clamp(18px,3.5vw,36px);text-align:left}
+main header{background:linear-gradient(110deg,#052547,#105386);color:#fff}header small{color:#a8ecdf}
+h1,h2,h3{margin:8px 0 12px;line-height:1.35;letter-spacing:normal}h1{font-size:clamp(1.8rem,4.4vw,3rem)}h2{font-size:clamp(1.3rem,2.6vw,1.9rem)}h3{font-size:1.15rem}
+main p{color:inherit;font-size:1rem;line-height:1.7;margin:.5em 0}main small{font-size:.88rem;font-weight:650;letter-spacing:normal}
+.method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 10px}
+.method-grid article{min-width:0;background:#f0f5f8;border-top:3px solid #9ab1c0;border-radius:7px;padding:16px}
+.method-grid article:last-child{background:#e7f5ef;border-top-color:#127259}
+.method-grid b{display:block;color:#14684f;font-size:1.6rem;line-height:1.3}
+.method-grid p{color:#415f73;font-size:.94rem}
+.steps{display:grid;gap:16px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.72fr);gap:20px;padding:22px;border:1px solid #d6e3eb;border-radius:10px;align-items:start}
+.step .num{display:inline-block;color:#11664e;background:#e7f5ef;border-radius:4px;padding:4px 10px;font-weight:700;font-size:.9rem}
+.step h3{font-size:1.28rem;margin:10px 0}
+.step .summary{background:#f2f7fa;border-radius:7px;padding:16px}
+.step .summary strong{display:block;color:#12664f;font-size:1.65rem;line-height:1.4;letter-spacing:normal;font-variant-numeric:tabular-nums}
+.step .summary p{font-size:.91rem;color:#486276}.step .summary p:first-child{margin-top:0}
+.step a{display:inline-block;margin:12px 0 0;color:#09664f;font-weight:650}
+.footnote{font-size:.92rem;color:#496275}
+.actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.actions a:not(.btn){color:#11634e;text-decoration:underline}
+@media(max-width:760px){main{margin-top:16px}.method-grid{grid-template-columns:1fr 1fr}.step{grid-template-columns:1fr;gap:12px;padding:16px}}
+@media(max-width:380px){.method-grid{grid-template-columns:1fr}}
+</style></head>
+<body><nav><div><a class="logo" href="./">FlowLens</a><a href="./#lab">流量示範</a><a class="btn" href="chat.html">知識問答 →</a></div></nav>
+<main><header><small>研究與實驗　／　MacBook Air M3 · 16 GB · 未使用千問</small>
+<h1>讓 AI 不只找到資料，<br>也能判斷資料是否適用。</h1>
+<p>三輪代表不同的驗證階段；A、B、C、D 代表四種處理流程。前兩輪比較流程，第三輪檢查改良後的系統是否能提供有根據的工程解答。</p></header>
+<section><h2>四種流程，差在哪裡？</h2>
+<div class="method-grid">
+<article><b>A</b><h3>基礎 RAG</h3><p>檢索相關文件，再交給 AI 作答。</p></article>
+<article><b>B</b><h3>加上核對提示</h3><p>透過提示詞，要求 AI 核對條件、缺資料先問。</p></article>
+<article><b>C</b><h3>加上 Ontology 概念</h3><p>把知識條件結構化，提供程式比對結果給 AI。</p></article>
+<article><b>D</b><h3>先篩選、再核對</h3><p>先由程式判斷是否需要追問或停止，再視需要生成回答並檢查引用。</p></article>
+</div><p class="footnote">D 是看過第一輪前三組結果後開發的改良流程。各組使用同一本機模型，差異並不只在 Ontology。</p></section>
+<section><h2>三輪研究，各自驗證什麼？</h2><div class="steps">
+<article class="step"><div><span class="num">第一輪 · 探索</span><h3>找對案例了嗎？</h3><p>12 個問題 × 4 種流程。先確認不同設計能否找到預期案例，也找出不必要的追問與回答偏差。</p><a href="records.html#stats">第一輪：逐題結果、原始回答與提示詞 →</a></div><div class="summary"><p>5 題有明確相符案例，只計案例編號命中</p><strong>A 4 · B 5 · C 4 · D 5 / 5</strong><p>B、D 持平；C 並未全面優於 B。這不是整體回答正確率。</p></div></article>
+<article class="step"><div><span class="num">第二輪 · 比較</span><h3>資料不足時，會不會亂推薦？</h3><p>32 個情境 × 4 種流程。評估相符、缺少條件、矛盾、無相符案例及原理問題的第一步判斷。</p><a href="round.html">第二輪：完整 128 筆決策比較 →</a></div><div class="summary"><p>不該推薦卻推薦案例（越少越好）</p><strong>A 21 → D 0 / 24</strong><p>第一步符合判準：A 5、B 15、C 15、D 20 / 32。C、D 在這批題目都未錯推案例。</p></div></article>
+<article class="step"><div><span class="num">第三輪 · 實用性</span><h3>工程師拿到的回答有用嗎？</h3><p>14 道新情境，檢視改良流程的工程回答、來源支持與追問或停止的行為。不再比較四組。</p><a href="audit.html">第三輪：首次紀錄、逐題評閱與即時重測 →</a></div><div class="summary"><p>首次測試</p><strong>4 / 10</strong><p>工程回答完整且有據</p><strong>4 / 4</strong><p>資料不足或不適用時正確追問、停止。仍需改善生成內容。</p></div></article>
+</div></section>
+<section><h2>研究結果如何解讀？</h2><p>這些測試使用同一套自編的液冷工程知識庫，未經工程專家驗證。結果說明改良流程在這批問題中的表現，不代表已證明 Ontology 本身的獨立效果、統計顯著性或真實工程環境的準確率。</p><div class="actions"><a class="btn" href="chat.html">體驗即時 AI 問答 →</a><a href="records.html#kb">查看知識庫原文</a></div></section>
+</main><footer>FlowLens · Henry Liu　／　個人概念驗證，非勢流官方產品。</footer></body></html>
