@@ -12,11 +12,11 @@ const topics={
 export function route(raw,c){
  const s=raw.normalize('NFKC').replace(/幫浦|水泵/g,'泵浦').replace(/彎頭/g,'彎管').replace(/壓損|壓力損失/g,'壓降');
  if(/泵浦/.test(s)&&/流量|壓降|壓差|換|工作點/.test(s))return 'pump';
- if(/量測點|量測區間|測點|靜壓/.test(s)&&/為什麼|為何|怎麼|影響|換|改/.test(s))return 'measure';
+ if(/量測點|量測區間|測點|取壓點|靜壓/.test(s)&&/為什麼|為何|怎麼|影響|換|改|移|歸因|歸給|算在/.test(s))return 'measure';
  if(/冷卻液|乙二醇|液體種類|黏度/.test(s)&&/歸因|造成|導致|原因/.test(s))return 'cause';
  if(/彎管/.test(s)&&/形狀|半徑|角度|局部損失/.test(s))return 'bend';
  if(/冷卻液|乙二醇|液體種類|黏度/.test(s)&&/沿用|套用|換了|換成|改用|改成|影響|為什麼/.test(s))return 'fluid';
- if(/流速/.test(s)&&/管徑|內徑/.test(s))return 'speed';
+ if(/流速/.test(s)&&/管徑|內徑|外徑/.test(s))return 'speed';
  if(/直管/.test(s)&&/摩擦|粗糙|沿程|影響/.test(s))return 'pipe';
  if(c.match||c.title.startsWith('請釐清')||c.title.startsWith('找不到')||c.info==='請補充流量 L/min。'||/案例|相符|比對/.test(s))return null;
  if(/壓降|壓差/.test(s)&&/先|排查|改善|怎麼|原因|造成|如何/.test(s))return 'start';

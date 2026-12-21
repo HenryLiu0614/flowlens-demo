@@ -1,9 +1,9 @@
-import {plan,generate} from './engine.mjs?v=review1';
+import {plan,generate} from './engine.mjs?v=review2';
 import {createIndex} from './core.mjs';
 import {suite} from './round-data.mjs';
 import {endpoint} from './host.mjs?v=live2';
 import {version,scenarios} from './field-set.mjs';
-import {snapshot} from './field-snapshot.mjs?v=review1';
+import {snapshot} from './field-snapshot.mjs?v=review2';
 const el=s=>document.querySelector(s);
 const add=(parent,tag,txt,cls='')=>{const e=document.createElement(tag);e.textContent=txt;e.className=cls;parent.append(e);return e};
 const kb=await (await fetch('./knowledge.json')).json(),idx=createIndex(kb);
@@ -30,7 +30,7 @@ function show(){
  el('#open').href='chat.html?field='+(i+1);
  el('#saved').hidden=!row;
  if(row){
-  el('#tag').textContent='首次紀錄 · '+row.mode+' · '+(row.pass?'符合':'未完整符合');
+  el('#tag').textContent='2026/12/21 首次紀錄 · '+row.mode+' · '+(row.pass?'符合':'未完整符合');
   el('#original').textContent=row.text;el('#reason').textContent='評閱　'+row.review
  }
  const docs=el('#docs');docs.replaceChildren();
@@ -38,7 +38,7 @@ function show(){
  el('#source').hidden=!refs.length;
  for(const id of refs)if(idx.docs[id])add(docs,'p',id+' · '+idx.docs[id].join('　'));
  const r=runs.get(i);output.hidden=!r;output.textContent=r?r.mode+'\n'+r.text:'';
- status.textContent=r?'本次測試保留在目前分頁，不會覆蓋首次紀錄。':'每次只送出一題。AI 由 MacBook Air 執行，部分問題由程式直接處理。';
+ status.textContent=r?'本次測試保留在目前分頁，不會覆蓋首次紀錄。':'每次只送出一題，使用目前修正版。AI 由 MacBook Air 執行，部分問題由程式直接處理。';
  run.textContent=r?'再測一次':'測試這一題';
  next.disabled=i===scenarios.length-1;
 }

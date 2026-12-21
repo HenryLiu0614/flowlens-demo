@@ -1,7 +1,7 @@
 // Shared by the public chat, the engineering review and the regression tests.
 // The original round32.mjs stays frozen. No expected test labels enter this module.
 import {screen,grounded,validCase} from './scope.mjs?v=study1';
-import {route,topicSearch,outline,plausible} from './intent.mjs?v=review1';
+import {route,topicSearch,outline,plausible} from './intent.mjs?v=review2';
 const digits='零一二三四五六七八九';
 function integer(s){
  s=s.replaceAll('兩','二').replaceAll('〇','零');
@@ -17,6 +17,7 @@ export function normalize(raw){
   .replace(/壓力(下降|損失|差)|壓損/g,'壓降').replace(/彎頭/g,'彎管')
   .replace(/幫浦|水泵/g,'泵浦')
   .replace(/[零〇一二兩三四五六七八九十百千]+(?=\s*(?:[個處支道座]\s*彎管|毫米|公尺|公升|mm\b|L\s*\/\s*min\b))/gi,integer)
+  .replace(/(\d+(?:\.\d+)?)\s*(?:mm|毫米)\s*(?:的)?\s*內徑/gi,'內徑 $1 mm')
   .replace(/每分鐘\s*(\d+(?:\.\d+)?)\s*公升/g,'$1 L/min')
   .replace(/(\d+(?:\.\d+)?)\s*公升\s*\/\s*分(?:鐘)?/g,'$1 L/min')
   .replace(/(\d+)\s*[道座支處個]\s*彎管/g,'$1 個彎管')
@@ -85,7 +86,9 @@ export function inspect(data,task){
 export async function generate(task,endpoint,signal=AbortSignal.timeout(55000)){
  if(!task.q||!task.hits.length)throw Error('缺少來源');
  const {q,raw}=task;
- const r=await fetch(endpoint+'/ask',{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',body:JSON.stringify({q,raw}),signal});
+ const format='\n請直接回答問題，僅根據以下實際提供的文件編號引用：'+task.hits.map(h=>'['+h.id+']').join('、')+'。每個建議要有對應原文依據，不確定就說明。';
+ const request=raw.length+format.length<=350?raw+format:raw;
+ const r=await fetch(endpoint+'/ask',{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',body:JSON.stringify({q,raw:request}),signal});
  if(!r.ok)return {problem:({409:'模型引用未通過核對',422:'主機無法確認這次的條件',429:'主機忙碌，請稍後再試'})[r.status]||'主機暫時無法回答',status:r.status};
  const data=await r.json(),problem=inspect(data,task);
  return problem?{problem}:{answer:data.answer.trim(),ids:data.ids}

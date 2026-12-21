@@ -3,7 +3,7 @@ import {strict as assert} from 'node:assert';
 import {readFileSync} from 'node:fs';
 import {createIndex} from './core.mjs';
 import {suite} from './round-data.mjs';
-import {plan,inspect,normalize} from './engine.mjs?v=review1';
+import {plan,inspect,normalize} from './engine.mjs?v=review2';
 const kb=JSON.parse(readFileSync(new URL('./knowledge.json',import.meta.url)));
 const index=createIndex(kb),prepare=(s,m={})=>plan(s,m,index);
 for(const [q,a] of suite)assert.equal(prepare(q).action,a,q);
@@ -30,3 +30,10 @@ assert.equal(reason('先比對各彎管前後的壓差。[C1]'),'');
 for(const s of ['[C4] 流量 5 L/min','[C1] 流量 10 L/min','[C1] 兩個彎管','[C1] 壓差為 10 kPa','[C1] 一定是彎管','[C1] 內徑 12 mm','請直接換泵浦。'])assert.ok(reason(s),s);
 assert.ok(inspect({...data,ids:['C4'],answer:'[C1]'},task));
 console.log('Follow-up, conflict, unit, scope and source checks passed.');
+for(const [q,w] of [
+ ['清水、八毫米內徑、四個彎管，每分鐘五公升。壓差偏高。','C1'],
+ ['清水、12 mm 的內徑、兩個彎管，5 L/min。壓降偏高。','C5'],
+ ['清水、外徑八毫米、四個彎管，5 L/min。壓降偏高。','追問'],
+ ['清水、八毫米內徑、內徑12mm、四個彎管，5 L/min。壓降偏高。','釐清']
+])assert.equal(prepare(q).action,w,q);
+console.log('Reversed diameter phrases and outer diameter distinction verified.');

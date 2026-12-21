@@ -1,4 +1,4 @@
-import {plan,pretty,generate} from './engine.mjs?v=review1';
+import {plan,pretty,generate} from './engine.mjs?v=review2';
 import {createIndex} from './core.mjs';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const kb=await (await fetch('./knowledge.json')).json(),idx=createIndex(kb);
