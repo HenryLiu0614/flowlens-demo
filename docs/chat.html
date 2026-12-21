@@ -1,13 +1,13 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>FlowLens｜工程知識問答</title><meta name="description" content="從 AI 伺服器液冷管路出發，看看企業知識庫如何協助工程師判斷哪些經驗可以沿用。"><link rel="stylesheet" href="./style.css?v=b4adebc"><link rel="stylesheet" href="./tour.css"><link rel="stylesheet" href="engineering.css"><style>.opts{flex-wrap:wrap}.opts label{font-size:.85rem}.bot .notice{color:#785114}#hint{line-height:1.45}</style></head>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>FlowLens｜工程知識問答</title><meta name="description" content="從 AI 伺服器液冷管路出發，看看企業知識庫如何協助工程師判斷哪些經驗可以沿用。"><link rel="stylesheet" href="./style.css?v=b4adebc"><link rel="stylesheet" href="./tour.css"><link rel="stylesheet" href="engineering.css"><style>.opts{flex-wrap:wrap}.opts label{font-size:.85rem}.bot .notice{color:#785114}#hint{line-height:1.45}.bot strong{display:block;margin:6px 0;font-size:1.08rem}.bot .evidence{color:#3e5771;font-size:.93rem;border-left:3px solid #3d8975;padding-left:10px}.bot .follow{display:flex;flex-wrap:wrap;gap:4px}.bot .follow button{margin:3px 0}.opts a{font-size:.88rem;margin-left:auto}.opts button{font-size:.84rem;padding:4px 8px}.opts label{display:flex;gap:6px;align-items:center}#hint{margin-top:4px}#context{line-height:1.4}.starters button:first-child{background:#e9f7f3;color:#095942;border-color:#aad9c9}.bot{max-width:min(94%,720px)}@media(max-width:600px){.desk h1{font-size:1.15rem}.compose form{padding:6px 8px}.desk header{padding-block:9px}.bot{max-width:100%}.opts a{font-size:.8rem}#thread{padding:14px}.bubble{margin-bottom:10px}.starters button{font-size:.91rem}}</style></head>
 <body class="chat">
 <nav><div><a class="logo" href="./"><svg viewBox="0 0 32 32" width="29" height="29"><g fill="none" stroke="#126248" stroke-width="4" stroke-linecap="round"><path d="M3 17h6c7 0 4-10 11-10h8M3 25h7c10 0 8-10 14-10h4"/></g></svg>FlowLens</a><a href="./#lab">流量示範</a><a class="rec" href="records.html#stats">實驗紀錄</a><a class="btn" href="records.html#kb">文件庫</a></div></nav>
-<main class="desk"><header><div><small>FLOWLENS　 /　RAG</small><h1>工程知識問答</h1></div><button id="new">＋ 新對話</button></header>
+<main class="desk"><header><div><small>FLOWLENS　 /　液冷管路</small><h1>工程知識問答</h1></div><button id="new">＋ 新對話</button></header>
 <div id="thread" role="log" aria-label="對話紀錄">
 <div id="welcome"><small>液冷管路　／　7 份筆記 · 5 筆模擬案例</small>
-<h2>想先查哪個問題？</h2><p>先找文件、核對條件，再由 AI 整理回答。由示範主機上的 Gemma 3 4B 運算，訪客免下載模型。</p>
-<div class="starters"><button>彎管壓降高，還缺哪些條件？</button><button>流量 10 L/min，可以參考哪一案？</button><button>乙二醇水溶液能沿用清水案例嗎？</button><button>縮小管徑會影響流速嗎？</button></div></div></div>
+<h2>想先查哪個問題？</h2><p>先找文件、核對條件，再由 AI 整理回答。選第一題試試看，補上流量後就能比對案例。</p>
+<div class="starters"><button>彎管壓降高，但還不知道流量</button><button>流量 10 L/min，可以參考哪一案？</button><button>乙二醇水溶液能沿用清水案例嗎？</button><button>縮小管徑會影響流速嗎？</button></div></div></div>
 <div class="compose">
 <div id="context"></div><form><textarea rows="2" required maxlength="350" aria-label="工程問題" placeholder="輸入工程問題，或接著補充條件…"></textarea><button class="btn" id="send">送出 ↑</button></form>
-<div class="opts"><label><input id="ai" type="checkbox" disabled> 由 Henry 的 Mac 生成回答</label><a href="records.html">查看歷史實驗 ↗</a></div>
+<div class="opts"><label><input id="ai" type="checkbox" disabled> 啟用 AI 回答</label><a href="records.html">比較三種測法 ↗</a></div>
 <div id="hint">準備連線…</div></div></main>
-<script type="module" src="dialog.js?v=live2"></script></body></html>
+<script type="module" src="dialog.js?v=study1"></script></body></html>

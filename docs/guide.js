@@ -6,31 +6,29 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  addEventListener('scroll',()=>document.documentElement.style.setProperty('--offset',Math.min(scrollY*.06,35)+'px'),{passive:true})
 }
 const kb=await (await fetch('./knowledge.json')).json(),idx=createIndex(kb);
-const sample=(f='5',liquid='水')=>'AI 伺服器液冷系統的彎管壓降過大，內徑 8 mm，使用'+liquid+'，共 4 個彎管，'+(f?'流量 '+f+' L/min，':'')+'可以參考哪個案例？';
-const qs=['AI 伺服器的液冷管路壓降過大，要先確認什麼？',sample(),sample('5','乙二醇水溶液'),'固定流量時，縮小內徑對流速有什麼影響？'];
-let chosen,engine,embed,cache,current,busy=false;
-import {examples} from './examples.mjs';
+import {examples} from './examples.mjs?v=study1';
 import {endpoint,reachable} from './host.mjs?v=live2';
-let connected=false,checking=true;
+import {validCase} from './scope.mjs?v=study1';
+let chosen,connected=false,checking=true,pending;
 const run=$('#runMac'),state=$('#hostState');
-let pending;
-function draw(i,answer){
- const [q,oldIds,oldText]=examples[i],check=idx.check(q);
- const ids=answer?idx.find(q).map(x=>x.id):oldIds;
+function draw(i,answer=''){
+ const q=examples[i][0],check=idx.check(q),ids=idx.find(q).map(x=>x.id);
  $('#question').textContent=q;
- $('#found').textContent=(answer?'即時搜尋':'當時搜尋')+' 12 筆資料，取出 '+ids.join('、')+'。C1 和 C4 都在其中。';
- $('#decision').textContent=check.match?'流量符合 '+check.match+'，先核對這份案例。另一份的流量不同。':'還缺流量。先追問每分鐘幾公升，暫時不選案例。';
- $('#origin').textContent=answer?'Mac 即時生成 · Gemma 3 4B':'歷史回放 · Qwen2.5 1.5B · 原文節錄';
- $('#reply').textContent=answer||oldText.split('\n\n')[0]+(i===2?'\n'+oldText.split('\n\n')[1]:'');
- $('#verify').textContent=check.match?check.match+' 原文建議先'+kb.cases[check.match].at(-1).replace(/^先/,'')+'這只能作為排查起點。':'C1 是 5 L/min，C4 是 10 L/min。還缺流量，暫時無法判斷哪個案例相符。';
+ $('#found').textContent='從 12 筆資料找到 '+ids.join('、')+'。其中 C1 和 C4 的內徑、冷卻液與彎管數都相同。';
+ $('#decision').textContent=check.match?'流量是 '+check.facts.flow+' L/min，符合 '+check.match+'。'+(i===0?'C4 的流量是 10 L/min。':'C1 的流量是 5 L/min。'):'C1 是 5 L/min，C4 是 10 L/min。少了流量，無法區分。';
+ $('#stepTitle').textContent=check.match?'AI 整理回答':'先補一個條件';
+ $('#origin').textContent=answer?'即時生成 · MacBook Air':check.match?'尚未生成':'系統追問 · 未呼叫 AI';
+ $('#reply').textContent=answer||(check.match?'已比對到 '+check.match+'。想知道接下來可以先查哪裡嗎？':'這段管路每分鐘流過幾公升？請在上方選擇流量。');
+ $('#verify').textContent=check.match?check.match+' 原文建議先'+kb.cases[check.match].at(-1).replace(/^先/,'')+'這只能作為排查起點。':'資料尚未齊全，先保留兩份案例，不下結論。';
  $('#sources').replaceChildren(...ids.map(id=>{const p=document.createElement('p');p.textContent=id+' · '+idx.docs[id].join('\n');return p}));
  $('#resetDemo').hidden=!answer;
+ run.hidden=!connected||i===2||Boolean(answer);
 }
 function flow(i){
  pending?.abort();pending=null;chosen=i;animate();
  all('[data-flow]').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)));
- draw(i);run.hidden=!connected;run.disabled=false;
- state.textContent=checking?'正在確認 Mac 連線…':connected?'按下按鈕，讓 Gemma 3 4B 依照這組條件即時回答。':'無法連線到 Mac，目前顯示歷史回放。重新整理可再試一次。';
+ draw(i);run.disabled=false;
+ state.textContent=i===2?'':checking?'正在確認主機連線…':connected?'由 MacBook Air 即時生成，訪客不需下載模型。':'主機目前無法連線，仍可查看比對結果與原文。重新整理可再試一次。';
 }
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function animate(){
@@ -54,10 +52,12 @@ run.onclick=async()=>{
   const res=await fetch(endpoint+'/demo/'+chosen,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
   if(pending!==ctrl)return; if(res.status===429){state.textContent='主機忙碌中，請稍後再試。';return}
   if(!res.ok)throw Error();
-  const {answer,model}=await res.json();
+  const {answer,model,ids}=await res.json();
+  const q=examples[chosen][0],hits=idx.find(q);
+  if(ids?.join()!==hits.map(h=>h.id).join()||!validCase(answer,hits,idx.check(q)))throw Error();
   if(model!=='gemma3:4b')throw Error();
   if(!answer?.trim())throw Error();
-  if(pending===ctrl){draw(chosen,answer.slice(0,1000));state.textContent='回答由遠端主機產生，請核對原文。'}
- }catch{if(pending===ctrl){draw(chosen);state.textContent='目前無法取得 Mac 回答，已顯示歷史回放。請稍後重試。'}}
+  if(pending===ctrl){draw(chosen,answer.slice(0,1000));state.textContent='已檢查案例編號，請對照下方原文。'}
+ }catch{if(pending===ctrl){draw(chosen);state.textContent='未取得通過核對的回答，請先看下方原文。'}}
  finally{clearTimeout(timer);if(pending===ctrl){pending=null;run.disabled=false}}
 };

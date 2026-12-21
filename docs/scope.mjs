@@ -26,3 +26,19 @@ export function cited(text,hits,check){
  return ids.length>0&&ids.every(id=>hits.some(h=>h.id===id))&&
  (!check.match||(ids.includes(check.match)&&ids.every(id=>id[0]!=='C'||id===check.match)));
 }
+
+// Reject inconsistent units and unsupported numerical conclusions.
+// This is a narrow check, not a semantic validation of all claims.
+export function validCase(text,hits,check){
+ if(typeof text!=='string'||!cited(text,hits,check))return false;
+ if(!check.match)return true;
+ const s=text.normalize('NFKC'),f=check.facts;
+ if(/確定是|一定是|足以證明|可直接套用|[0-9]\s*(?:k?Pa|bar|MPa|°C|%)/i.test(s))return false;
+ for(const [key,pattern] of [
+  ['flow',/(\d+(?:\.\d+)?)\s*(?:l\s*\/\s*min|公升\/分)/ig],
+  ['diam',/(\d+(?:\.\d+)?)\s*(?:mm|毫米)/ig],
+  ['count',/(\d+)\s*(?:個|處|支)\s*彎管/g],
+  ['length',/(\d+(?:\.\d+)?)\s*(?:m\b|公尺)/ig]
+ ])for(const m of s.matchAll(pattern))if(Number(m[1])!==f[key])return false;
+ return true
+}
