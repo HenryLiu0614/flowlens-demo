@@ -10,8 +10,8 @@ const sample=(f='5',liquid='水')=>'AI 伺服器液冷系統的彎管壓降過�
 const qs=['AI 伺服器的液冷管路壓降過大，要先確認什麼？',sample(),sample('5','乙二醇水溶液'),'固定流量時，縮小內徑對流速有什麼影響？'];
 let chosen,engine,embed,cache,current,busy=false;
 import {examples} from './examples.mjs';
-const host=new URLSearchParams(location.search).get('mac')||'';
-const connected=/^[a-z0-9-]{1,63}\.[a-z0-9-]{1,63}\.ts\.net$/.test(host);
+import {endpoint} from './host.mjs';
+const connected=Boolean(endpoint),host=connected?new URL(endpoint).host:'';
 const run=$('#runMac'),state=$('#hostState');
 let pending;
 function draw(i,answer){
@@ -30,7 +30,7 @@ function flow(i){
  pending?.abort();pending=null;chosen=i;animate();
  all('[data-flow]').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)));
  draw(i);run.hidden=!connected;run.disabled=false;
- state.textContent=connected?'點擊才會連線至 '+host+'，只傳送選項編號。':'本段顯示先前的實驗結果。';
+ state.textContent=connected?'點擊才會連線至 '+host+'，只傳送選項編號。':'Mac 主機尚未連線，這裡顯示歷史回放。';
 }
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function animate(){
@@ -50,7 +50,7 @@ run.onclick=async()=>{
  const ctrl=pending=new AbortController(),timer=setTimeout(()=>ctrl.abort(),55000);
  run.disabled=true;state.textContent='正在等候 Mac 回答，請稍候…';
  try{
-  const res=await fetch('https://'+host+'/demo/'+chosen,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
+  const res=await fetch(endpoint+'/demo/'+chosen,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
   if(pending!==ctrl)return; if(res.status===429){state.textContent='主機忙碌中，請稍後再試。';return}
   if(!res.ok)throw Error();
   const {answer}=await res.json();

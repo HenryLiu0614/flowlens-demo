@@ -4,12 +4,10 @@
 <main class="desk"><header><div><small>FLOWLENS　 /　RAG</small><h1>工程知識問答</h1></div><button id="new">＋ 新對話</button></header>
 <div id="thread" role="log" aria-label="對話紀錄">
 <div id="welcome"><small>液冷管路　／　7 份筆記 · 5 筆模擬案例</small>
-<h2>想先查哪個問題？</h2><p>先找文件、核對條件，再由 AI 整理回答。第一次生成需下載數百 MB。</p>
+<h2>想先查哪個問題？</h2><p>先找文件、核對條件，再由 AI 整理回答。由示範主機運算，訪客免下載模型。</p>
 <div class="starters"><button>彎管壓降高，還缺哪些條件？</button><button>流量 10 L/min，可以參考哪一案？</button><button>乙二醇水溶液能沿用清水案例嗎？</button><button>縮小管徑會影響流速嗎？</button></div></div></div>
 <div class="compose">
-<div id="context"></div><form><textarea rows="2" required maxlength="350" aria-label="工程問題" placeholder="輸入工程問題，或接著補充條件…"></textarea><button class="btn" id="send">問 AI ↑</button></form>
-<div class="opts"><label><input id="ai" type="checkbox" checked> 本機 AI 回答（取消勾選只查文件）</label><button id="cancel" hidden>停止 CPU 推論</button><details><summary>進階設定</summary>
-<p>AI 首次下載 Qwen2.5 0.5B 約數百 MB，優先使用 WebGPU。模型可能誤讀資料，請核對來源。</p>
-<label><input id="semantic" type="checkbox"> 語意檢索（首次約 120 MB）</label>　<label><input id="cpu" type="checkbox"> 使用 CPU</label><select aria-label="回答方式" id="mode"><option value="2">C　文件＋追問提示＋條件檢查</option><option value="1">B　文件＋追問提示</option><option value="0">A　只依文件回答</option><option value="3">依序比較 A、B、C</option></select></details></div>
-<div id="hint">首次生成會下載數百 MB 到此裝置，建議使用 Wi-Fi。請勿輸入機密。</div></div></main>
-<script type="module" src="dialog.js?v=rag5"></script></body></html>
+<div id="context"></div><form><textarea rows="2" required maxlength="350" aria-label="工程問題" placeholder="輸入工程問題，或接著補充條件…"></textarea><button class="btn" id="send">送出 ↑</button></form>
+<div class="opts"><label><input id="ai" type="checkbox" checked> 由 Henry 的 Mac 生成回答</label><a href="records.html">查看歷史實驗 ↗</a></div>
+<div id="hint">準備連線…</div></div></main>
+<script type="module" src="dialog.js?v=mac6"></script></body></html>
